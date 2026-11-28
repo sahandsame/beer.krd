@@ -1,5 +1,5 @@
 /**
- * December 2026 campaign: every post's slides, caption and (for Reels) shooting script.
+ * Website campaign, Sat 28 Nov to Sat 26 Dec 2026: every post's slides, caption and (for Reels) shooting script.
  * Plan and rationale: marketing/2026-12-website-campaign.md
  * Prices come from the website's own package data, so posts and site never disagree.
  */
@@ -64,7 +64,7 @@ const allPosts: Post[] = [
   // ── Week 1: the problem ─────────────────────────────────────────
   {
     n: 1,
-    date: "Thu 3 Dec",
+    date: "Sat 28 Nov",
     slug: "instagram-is-not-a-website",
     format: "Reel",
     size: "tall",
@@ -117,7 +117,7 @@ const allPosts: Post[] = [
   },
   {
     n: 2,
-    date: "Fri 4 Dec",
+    date: "Sun 29 Nov",
     slug: "5-reasons",
     format: "Carousel",
     size: "feed",
@@ -168,7 +168,7 @@ const allPosts: Post[] = [
   },
   {
     n: 3,
-    date: "Sun 6 Dec",
+    date: "Tue 1 Dec",
     slug: "before-after",
     format: "Reel",
     size: "tall",
@@ -222,7 +222,7 @@ const allPosts: Post[] = [
   },
   {
     n: 0,
-    date: "Sat 5 Dec · Story only",
+    date: "Mon 30 Nov · Story only",
     slug: "story-poll",
     format: "Story",
     size: "tall",
@@ -239,7 +239,7 @@ const allPosts: Post[] = [
   // ── Week 2: the offer ───────────────────────────────────────────
   {
     n: 4,
-    date: "Mon 7 Dec",
+    date: "Wed 2 Dec",
     slug: "100-to-5000",
     format: "Carousel",
     size: "feed",
@@ -263,7 +263,7 @@ const allPosts: Post[] = [
   },
   {
     n: 5,
-    date: "Wed 9 Dec",
+    date: "Fri 4 Dec",
     slug: "qr-menu",
     format: "Reel",
     size: "tall",
@@ -319,7 +319,7 @@ const allPosts: Post[] = [
   },
   {
     n: 6,
-    date: "Thu 10 Dec",
+    date: "Sat 5 Dec",
     slug: "what-100-gets-you",
     format: "Single image",
     size: "feed",
@@ -345,7 +345,7 @@ const allPosts: Post[] = [
   },
   {
     n: 7,
-    date: "Sat 12 Dec",
+    date: "Mon 7 Dec",
     slug: "whatsapp-booking",
     format: "Reel",
     size: "tall",
@@ -394,7 +394,7 @@ const allPosts: Post[] = [
   },
   {
     n: 8,
-    date: "Sun 13 Dec",
+    date: "Tue 8 Dec",
     slug: "control-it-yourself",
     format: "Reel",
     size: "tall",
@@ -450,7 +450,7 @@ const allPosts: Post[] = [
   // ── Week 3: bigger projects, trust and objections ───────────────
   {
     n: 10,
-    date: "Wed 16 Dec",
+    date: "Fri 11 Dec",
     slug: "your-own-domain",
     format: "Carousel",
     size: "feed",
@@ -493,7 +493,7 @@ const allPosts: Post[] = [
   },
   {
     n: 9,
-    date: "Tue 15 Dec",
+    date: "Thu 10 Dec",
     slug: "process",
     format: "Carousel",
     size: "feed",
@@ -531,7 +531,7 @@ const allPosts: Post[] = [
   },
   {
     n: 11,
-    date: "Fri 18 Dec",
+    date: "Sun 13 Dec",
     slug: "online-store",
     format: "Reel",
     size: "tall",
@@ -586,7 +586,7 @@ const allPosts: Post[] = [
   },
   {
     n: 12,
-    date: "Sat 19 Dec",
+    date: "Mon 14 Dec",
     slug: "is-it-expensive",
     format: "Reel",
     size: "tall",
@@ -633,7 +633,7 @@ const allPosts: Post[] = [
   },
   {
     n: 13,
-    date: "Mon 21 Dec",
+    date: "Wed 16 Dec",
     slug: "faq",
     format: "Carousel",
     size: "feed",
@@ -679,7 +679,7 @@ const allPosts: Post[] = [
   },
   {
     n: 14,
-    date: "Tue 22 Dec",
+    date: "Thu 17 Dec",
     slug: "we-built-our-own",
     format: "Reel",
     size: "tall",
@@ -728,7 +728,7 @@ const allPosts: Post[] = [
   // ── Week 4: systems, urgency, 2027 ──────────────────────────────
   {
     n: 15,
-    date: "Thu 24 Dec",
+    date: "Sat 19 Dec",
     slug: "custom-systems",
     format: "Carousel",
     size: "feed",
@@ -774,7 +774,7 @@ const allPosts: Post[] = [
   },
   {
     n: 16,
-    date: "Fri 25 Dec",
+    date: "Sun 20 Dec",
     slug: "10-places",
     format: "Single image",
     size: "feed",
@@ -796,7 +796,7 @@ const allPosts: Post[] = [
   },
   {
     n: 17,
-    date: "Sun 27 Dec",
+    date: "Tue 22 Dec",
     slug: "case-study",
     format: "Carousel",
     size: "feed",
@@ -846,7 +846,7 @@ const allPosts: Post[] = [
   },
   {
     n: 18,
-    date: "Mon 28 Dec",
+    date: "Wed 23 Dec",
     slug: "start-2027",
     format: "Reel",
     size: "tall",
@@ -892,7 +892,7 @@ const allPosts: Post[] = [
   },
   {
     n: 19,
-    date: "Wed 30 Dec",
+    date: "Fri 25 Dec",
     slug: "which-package",
     format: "Carousel",
     size: "feed",
@@ -918,22 +918,23 @@ const allPosts: Post[] = [
   },
   {
     n: 20,
-    date: "Thu 31 Dec",
+    date: "Sat 26 Dec",
     slug: "last-day",
     format: "Single image",
     size: "feed",
     ad: "Auto-promoted (≈$5 while it's the newest post)",
-    about: "Last day for December prices. Also share it to your Story.",
+    about: "The last December places (final post). Also share it to your Story.",
     slides: [
       {
         kind: "hook",
-        eyebrow: "دوایین ڕۆژ",
-        title: "ئەمڕۆ دوایین ڕۆژی نرخی دیسەمبەرە",
+        eyebrow: "کۆتایی ساڵ",
+        title: "دوایین شوێنەکانی دیسەمبەر",
         sub: "شوێنی ماوە: [X] · نامە بنێرە 👇",
       },
     ],
-    caption: "ئەمڕۆ دوایین ڕۆژە. ⏰ ئەگەر بڕیارت داوە، ئێستا نامە بنێرە.",
-    captionAr: "اليوم آخر يوم لأسعار ديسمبر. راسلنا الآن.",
+    caption:
+      "دوایین شوێنەکانی نرخی دیسەمبەر ماون. ⏰\nئەگەر دەتەوێت ماڵپەڕەکەت پێش ساڵی نوێ دەست پێبکات، ئێستا نامە بنێرە.",
+    captionAr: "آخر الأماكن المتبقية بأسعار ديسمبر. راسلنا الآن لتبدأ موقعك قبل العام الجديد.",
     note: "Replace [X] with the real number before rendering or posting. When sharing to Stories, add a «Message» sticker.",
   },
 ];
