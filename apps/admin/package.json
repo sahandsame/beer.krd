@@ -15,6 +15,7 @@
     "@beer/db": "workspace:*",
     "@beer/i18n": "workspace:*",
     "@beer/notify": "workspace:*",
+    "@beer/posts": "workspace:*",
     "@beer/storage": "workspace:*",
     "@beer/ui": "workspace:*",
     "@beer/validators": "workspace:*",

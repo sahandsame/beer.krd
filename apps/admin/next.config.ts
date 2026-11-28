@@ -19,6 +19,7 @@ const config: NextConfig = {
     "@beer/storage",
     "@beer/notify",
     "@beer/auth",
+    "@beer/posts",
   ],
   serverExternalPackages: ["sharp", "pg"],
   poweredByHeader: false,

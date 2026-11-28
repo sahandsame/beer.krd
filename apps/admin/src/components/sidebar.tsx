@@ -7,6 +7,7 @@ import {
   Inbox,
   LayoutDashboard,
   type LucideIcon,
+  Megaphone,
   ScrollText,
   Settings,
   Shapes,
@@ -19,6 +20,7 @@ import { usePathname } from "next/navigation";
 const icons: Record<string, LucideIcon> = {
   dashboard: LayoutDashboard,
   leads: Inbox,
+  campaign: Megaphone,
   services: Shapes,
   projects: Briefcase,
   content: FileText,

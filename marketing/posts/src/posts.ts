@@ -941,3 +941,44 @@ const allPosts: Post[] = [
 
 /** Posting order: the 20 feed posts by number, with the extra Story (n = 0) after post 2. */
 export const posts: Post[] = [...allPosts].sort((a, b) => (a.n || 2.5) - (b.n || 2.5));
+
+// ── Shared helpers (used by the renderer and the admin Campaign page) ──
+
+export const CAMPAIGN = {
+  id: "2026-12-websites",
+  title: "Websites and systems, from $100 to $5,000",
+  start: "2026-11-28",
+  end: "2026-12-26",
+  rhythm: "2 posts every 3 days (post, post, rest)",
+  budget: "$100 for the month, automatically promoting the newest post",
+  postTime: "8:30–9:30 pm",
+} as const;
+
+const pad = (n: number) => String(n).padStart(2, "0");
+
+/** Folder name for a post's images, e.g. "04-100-to-5000". */
+export const folderOf = (p: Pick<Post, "n" | "slug">) => `${pad(p.n)}-${p.slug}`;
+
+/** Image file names (without extension), in slide order. */
+export function slideFiles(p: Pick<Post, "slides" | "format">): string[] {
+  if (p.slides.length > 1) return p.slides.map((_, i) => `slide-${pad(i + 1)}`);
+  return [p.format === "Reel" ? "cover" : "post"];
+}
+
+const MONTHS: Record<string, number> = { Nov: 11, Dec: 12, Jan: 1 };
+
+/** "Sat 28 Nov" → "2026-11-28" (campaign year). */
+export function isoDate(p: Pick<Post, "date">): string {
+  const m = p.date.match(/(\d{1,2}) (Nov|Dec|Jan)/);
+  if (!m) throw new Error(`Unparseable date: ${p.date}`);
+  const month = MONTHS[m[2]!]!;
+  const year = month === 1 ? 2027 : 2026;
+  return `${year}-${pad(month)}-${pad(Number(m[1]))}`;
+}
+
+/** Caption exactly as it should be pasted into Instagram. */
+export function fullCaption(p: Pick<Post, "caption" | "captionAr">): string {
+  return [p.caption, p.captionAr, `📩 نامە بنێرە یان واتساپ: ${PHONE}`, TAGS]
+    .filter(Boolean)
+    .join("\n\n");
+}

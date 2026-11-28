@@ -77,6 +77,43 @@ test("a lead from a pricing package shows up in the admin inbox and can be worke
   expect(await csv.text()).toContain("ئارامی تاقیکردنەوە");
 });
 
+test("campaign page lists the posts with images and tracks what's been posted", async ({
+  page,
+}) => {
+  await login(page, OWNER.email, OWNER.password);
+  await page
+    .getByRole("navigation", { name: "Admin" })
+    .getByRole("link", { name: "Campaign" })
+    .click();
+  await expect(page).toHaveURL(`${ADMIN}/campaign`);
+  await expect(page.getByRole("heading", { name: "Campaign", level: 1 })).toBeVisible();
+
+  // 20 feed posts + 1 extra Story, in date order.
+  const items = page
+    .getByRole("heading", { name: "All posts" })
+    .locator("..")
+    .getByRole("listitem");
+  await expect(items).toHaveCount(21);
+  await expect(items.first()).toContainText("Sat 28 Nov");
+  await expect(items.last()).toContainText("Sat 26 Dec");
+
+  // Images are served by the admin and load.
+  const thumb = items.first().locator("summary img");
+  const res = await page.request.get(`${ADMIN}${await thumb.getAttribute("src")}`);
+  expect(res.status()).toBe(200);
+  expect(res.headers()["content-type"]).toContain("image/jpeg");
+
+  // Open post #04 (packages carousel): 9 slides, caption with prices, mark it as posted.
+  const post4 = items.filter({ hasText: "#04" });
+  await post4.locator("summary").click();
+  await expect(post4.locator("a[download] img")).toHaveCount(9);
+  await expect(post4.locator("pre")).toContainText("0771 881 3535");
+  await expect(page.getByText(/^\d+\/20$/)).toHaveText("0/20");
+  await post4.getByRole("button", { name: "Mark as posted" }).click();
+  await expect(page.getByText(/^\d+\/20$/)).toHaveText("1/20");
+  await expect(post4.getByText("Posted", { exact: true })).toBeVisible();
+});
+
 test("editing a service updates the public site immediately", async ({ page }) => {
   await login(page, OWNER.email, OWNER.password);
   await page.goto(`${ADMIN}/services`);

@@ -21,7 +21,8 @@ ARG APP
 COPY --from=pruned /repo/out/json/ .
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 COPY --from=pruned /repo/out/full/ .
-RUN pnpm turbo run build --filter=@beer/${APP}
+# Not every app has a public/ folder; make sure the COPY in the app stage always has one.
+RUN pnpm turbo run build --filter=@beer/${APP} && mkdir -p apps/${APP}/public
 
 # Migrations + seed (drizzle + tsx), run once per deploy by docker compose.
 FROM builder AS tools
@@ -36,5 +37,7 @@ RUN addgroup -S -g 1001 nodejs && adduser -S -u 1001 -G nodejs nextjs \
   && mkdir -p /data/uploads && chown -R nextjs:nodejs /data
 COPY --from=builder --chown=nextjs:nodejs /repo/apps/${APP}/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /repo/apps/${APP}/.next/static ./apps/${APP}/.next/static
+# Standalone output doesn't include public/ (e.g. the admin's campaign images).
+COPY --from=builder --chown=nextjs:nodejs /repo/apps/${APP}/public ./apps/${APP}/public
 USER nextjs
 CMD ["sh", "-c", "exec node apps/${APP}/server.js"]

@@ -240,6 +240,20 @@ export const leadNote = pgTable(
   (t) => [index().on(t.leadId)],
 );
 
+// ── Marketing campaigns ──────────────────────────────────
+/** Which planned social posts have been published (posts themselves live in @beer/posts). */
+export const campaignPost = pgTable(
+  "campaign_post",
+  {
+    campaign: text().notNull(),
+    n: integer().notNull(),
+    postedAt: timestamp({ withTimezone: true }),
+    postedById: text().references(() => user.id, { onDelete: "set null" }),
+    updatedAt: updatedAt(),
+  },
+  (t) => [primaryKey({ columns: [t.campaign, t.n] })],
+);
+
 // ── Audit log ────────────────────────────────────────────
 export const auditLog = pgTable(
   "audit_log",
@@ -264,4 +278,5 @@ export type TeamMember = typeof teamMember.$inferSelect;
 export type Lead = typeof lead.$inferSelect;
 export type LeadNote = typeof leadNote.$inferSelect;
 export type AuditLog = typeof auditLog.$inferSelect;
+export type CampaignPost = typeof campaignPost.$inferSelect;
 export type Invitation = typeof invitation.$inferSelect;

@@ -16,7 +16,17 @@ import { type Browser, chromium } from "@playwright/test";
 import type { ReactNode } from "react";
 import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { HANDLE, PHONE, type Post, packages, posts, SITE, type Slide, TAGS } from "./posts";
+import {
+  folderOf,
+  fullCaption,
+  HANDLE,
+  PHONE,
+  packages,
+  posts,
+  SITE,
+  type Slide,
+  slideFiles,
+} from "./posts";
 
 // Shared @beer/ui components are compiled with classic JSX when loaded from outside their package.
 (globalThis as { React?: typeof React }).React = React;
@@ -415,11 +425,7 @@ async function takeShots(browser: Browser) {
 
 // ── Output ───────────────────────────────────────────────────────
 
-function captionText(p: Post) {
-  return [p.caption, p.captionAr, `📩 نامە بنێرە یان واتساپ: ${PHONE}`, TAGS]
-    .filter(Boolean)
-    .join("\n\n");
-}
+const captionText = fullCaption;
 
 function captionsMd() {
   const lines = [
@@ -455,7 +461,7 @@ function captionsMd() {
   return lines.join("\n");
 }
 
-const folder = (p: Post) => `${String(p.n).padStart(2, "0")}-${p.slug}`;
+const folder = folderOf;
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
 function gallery(files: Map<number, string[]>) {
@@ -499,12 +505,7 @@ async function main() {
       );
       await p.setContent(page(html), { waitUntil: "networkidle" });
       await p.evaluate(() => document.fonts.ready);
-      const name =
-        post.slides.length > 1
-          ? `slide-${String(i + 1).padStart(2, "0")}.png`
-          : post.format === "Reel"
-            ? "cover.png"
-            : "post.png";
+      const name = `${slideFiles(post)[i]}.png`;
       await p.screenshot({ path: path.join(dir, name), clip: { x: 0, y: 0, ...size } });
       list.push(`${folder(post)}/${name}`);
       count++;

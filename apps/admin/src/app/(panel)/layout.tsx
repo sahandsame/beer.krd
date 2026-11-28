@@ -19,6 +19,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   const items: SidebarItem[] = [
     { href: "/", label: "Dashboard", icon: "dashboard" },
     { href: "/leads", label: "Leads", icon: "leads", badge: newLeads },
+    { href: "/campaign", label: "Campaign", icon: "campaign" },
     { href: "/services", label: "Services", icon: "services" },
     { href: "/projects", label: "Portfolio", icon: "projects" },
     { href: "/content", label: "Page content", icon: "content" },
