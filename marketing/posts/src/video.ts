@@ -17,6 +17,7 @@ import { chromium } from "@playwright/test";
 import { speak, voiceConfig } from "./audio/elevenlabs";
 import * as S from "./audio/synth";
 import { Timeline } from "./audio/timeline";
+import { makeFeedVersion } from "./feed-version";
 import { folderOf, posts } from "./posts";
 import * as reel01 from "./reels/reel-01";
 
@@ -170,6 +171,7 @@ async function render(reel: (typeof reels)[number]) {
   await done;
   await browser.close();
   console.log(`\r✓ post ${reel.n}: ${frames} frames, ${tl.total.toFixed(1)} s → ${file}`);
+  console.log(`✓ post ${reel.n}: 4:5 feed copy → ${await makeFeedVersion(file)}`);
 }
 
 for (const r of reels) await render(r);

@@ -38,6 +38,12 @@ for (const post of posts) {
     copyFileSync(src, path.join(dir, "reel.mp4"));
     bytes += statSync(src).size;
     count++;
+    const feed = path.join(OUT, folderOf(post), "reel-4x5.mp4");
+    if (!existsSync(feed))
+      throw new Error(`Missing ${feed}. Run pnpm --filter @beer/posts feed-version first.`);
+    copyFileSync(feed, path.join(dir, "reel-4x5.mp4"));
+    bytes += statSync(feed).size;
+    count++;
   }
 }
 console.log(`✓ ${count} images (${(bytes / 1024 / 1024).toFixed(1)} MB) → ${DEST}`);

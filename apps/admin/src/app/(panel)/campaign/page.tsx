@@ -94,7 +94,14 @@ function PostDetail({
             download={`${folderOf(post)}-reel.mp4`}
             className="inline-flex items-center gap-2 rounded-full bg-lime px-4 py-2 text-sm font-semibold text-ink"
           >
-            <Download className="size-4" /> Download video
+            <Download className="size-4" /> Download Reel (9:16)
+          </a>
+          <a
+            href={`/campaign/${CAMPAIGN.id}/${folderOf(post)}/reel-4x5.mp4`}
+            download={`${folderOf(post)}-feed-4x5.mp4`}
+            className="inline-flex items-center gap-2 rounded-full border border-line-strong px-4 py-2 text-sm font-semibold text-paper hover:border-lime hover:text-lime"
+          >
+            <Download className="size-4" /> 4:5 version (feed post)
           </a>
           <p className="basis-full text-xs text-mist">
             The video is silent: add a trending sound in Instagram. Use the image below as the Reel
