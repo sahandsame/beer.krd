@@ -1,12 +1,13 @@
 /**
- * Renders the animated Reels to MP4 (H.264 + AAC, 1080×1920, 30 fps), frame by frame in Chromium.
+ * Renders the animated Reels to MP4 (H.264 + AAC, 30 fps), frame by frame in Chromium, in two
+ * native layouts from the same timeline: 9:16 (1080×1920) for Reels and 4:5 (1080×1350) for feed posts.
  * Soundtrack = Kurdish voiceover (ElevenLabs, cached) + original music + sound effects.
  * Scenes stretch automatically so each spoken line fits.
  *
  *   pnpm --filter @beer/posts video              # needs ELEVENLABS_API_KEY in .env
  *   pnpm --filter @beer/posts video --no-voice   # music + effects only
  *
- * Output: marketing/posts/out/<post folder>/reel.mp4
+ * Output: marketing/posts/out/<post folder>/reel.mp4 and reel-4x5.mp4
  */
 import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -17,9 +18,9 @@ import { chromium } from "@playwright/test";
 import { speak, voiceConfig } from "./audio/elevenlabs";
 import * as S from "./audio/synth";
 import { Timeline } from "./audio/timeline";
-import { makeFeedVersion } from "./feed-version";
 import { folderOf, posts } from "./posts";
 import * as reel01 from "./reels/reel-01";
+import { FORMATS, type Format } from "./reels/reel-01";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.resolve(here, "../out");
@@ -61,6 +62,47 @@ function decode(file: string): Promise<S.Stereo> {
       resolve([l, r]);
     });
   });
+}
+
+/** H.264 + AAC encoder that reads PNG frames on stdin and muxes in the soundtrack. */
+function encoder(audioFile: string, file: string) {
+  const enc = spawn(ffmpeg.path, [
+    "-y",
+    "-loglevel",
+    "error",
+    "-f",
+    "image2pipe",
+    "-framerate",
+    String(FPS),
+    "-i",
+    "-",
+    "-i",
+    audioFile,
+    "-c:v",
+    "libx264",
+    "-preset",
+    "slow",
+    "-crf",
+    "18",
+    "-pix_fmt",
+    "yuv420p",
+    "-c:a",
+    "aac",
+    "-b:a",
+    "192k",
+    "-shortest",
+    "-movflags",
+    "+faststart",
+    file,
+  ]);
+  let err = "";
+  enc.stderr.on("data", (d) => (err += d));
+  const done = new Promise<void>((res, rej) =>
+    enc.on("close", (code) =>
+      code === 0 ? res() : rej(new Error(`ffmpeg exited ${code}: ${err}`)),
+    ),
+  );
+  return { stdin: enc.stdin, done };
 }
 
 async function render(reel: (typeof reels)[number]) {
@@ -114,64 +156,44 @@ async function render(reel: (typeof reels)[number]) {
   const audioFile = path.join(dir, "soundtrack.wav");
   writeFileSync(audioFile, S.wav(out));
 
-  // 4. Render frames and encode with the soundtrack.
-  const file = path.join(dir, "reel.mp4");
+  // 4. Render both layouts frame by frame from the same timeline, each into its own encoder.
+  const outputs: { format: Format; name: string }[] = [
+    { format: "reel", name: "reel.mp4" },
+    { format: "feed", name: "reel-4x5.mp4" },
+  ];
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
-  await page.setContent(reel.reelHtml(), { waitUntil: "networkidle" });
-  await page.evaluate(() => document.fonts.ready);
-  const enc = spawn(ffmpeg.path, [
-    "-y",
-    "-loglevel",
-    "error",
-    "-f",
-    "image2pipe",
-    "-framerate",
-    String(FPS),
-    "-i",
-    "-",
-    "-i",
-    audioFile,
-    "-c:v",
-    "libx264",
-    "-preset",
-    "slow",
-    "-crf",
-    "18",
-    "-pix_fmt",
-    "yuv420p",
-    "-c:a",
-    "aac",
-    "-b:a",
-    "192k",
-    "-shortest",
-    "-movflags",
-    "+faststart",
-    file,
-  ]);
-  let err = "";
-  enc.stderr.on("data", (d) => (err += d));
-  const done = new Promise<void>((res, rej) =>
-    enc.on("close", (code) =>
-      code === 0 ? res() : rej(new Error(`ffmpeg exited ${code}: ${err}`)),
-    ),
+  const jobs = await Promise.all(
+    outputs.map(async ({ format, name }) => {
+      const F = FORMATS[format];
+      const page = await browser.newPage({ viewport: { width: F.w, height: F.h } });
+      await page.setContent(reel.reelHtml(format), { waitUntil: "networkidle" });
+      await page.evaluate(() => document.fonts.ready);
+      const file = path.join(dir, name);
+      const enc = encoder(audioFile, file);
+      return { page, file, ...enc };
+    }),
   );
   const frames = Math.round(tl.total * FPS);
   for (let i = 0; i < frames; i++) {
-    await page.evaluate(
-      (t) => (window as unknown as { renderAt: (t: number) => void }).renderAt(t),
-      tl.toAnim(i / FPS),
+    const t = tl.toAnim(i / FPS);
+    await Promise.all(
+      jobs.map(async (j) => {
+        await j.page.evaluate(
+          (t) => (window as unknown as { renderAt: (t: number) => void }).renderAt(t),
+          t,
+        );
+        const png = await j.page.screenshot({ type: "png" });
+        if (!j.stdin.write(png)) await new Promise((r) => j.stdin.once("drain", r));
+      }),
     );
-    const png = await page.screenshot({ type: "png" });
-    if (!enc.stdin.write(png)) await new Promise((r) => enc.stdin.once("drain", r));
     if (i % FPS === 0)
       process.stdout.write(`\r  post ${reel.n}: ${Math.round((i / frames) * 100)}%`);
   }
-  enc.stdin.end();
-  await done;
+  for (const j of jobs) j.stdin.end();
+  await Promise.all(jobs.map((j) => j.done));
   await browser.close();
-  console.log(`\r✓ post ${reel.n}: ${frames} frames, ${tl.total.toFixed(1)} s → ${file}`);
-  console.log(`✓ post ${reel.n}: 4:5 feed copy → ${await makeFeedVersion(file)}`);
+  for (const j of jobs)
+    console.log(`\r✓ post ${reel.n}: ${frames} frames, ${tl.total.toFixed(1)} s → ${j.file}`);
 }
 
 for (const r of reels) await render(r);

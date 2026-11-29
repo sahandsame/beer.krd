@@ -17,7 +17,39 @@ const QUERY = "باشترین کافێ لە هەولێر";
 
 const bars = [3, 2, 3, 2, 3, 2, 3, 6, 3, 3, 4, 3, 3, 2, 4, 3, 2, 3, 2, 4, 2, 3, 5, 2, 3, 3, 7];
 
-export function reelHtml(): string {
+/** Layouts: 9:16 for Reels, and a native 4:5 layout for feed posts (Meta's "Create post"). */
+export const FORMATS = {
+  reel: {
+    w: 1080,
+    h: 1920,
+    brandTop: 70,
+    capTop: 170,
+    capSize: 68,
+    phoneTop: 480,
+    phoneScale: 1,
+    endGap: 40,
+    bmark: 420,
+    tag: 76,
+    cta: 44,
+  },
+  feed: {
+    w: 1080,
+    h: 1350,
+    brandTop: 46,
+    capTop: 112,
+    capSize: 58,
+    phoneTop: 300,
+    phoneScale: 0.89,
+    endGap: 26,
+    bmark: 300,
+    tag: 64,
+    cta: 38,
+  },
+} as const;
+export type Format = keyof typeof FORMATS;
+
+export function reelHtml(format: Format = "reel"): string {
+  const F = FORMATS[format];
   const barcode = bars
     .map((w, i) => {
       const fill = i < 10 ? C.lime : i < 13 ? C.ink : C.white;
@@ -28,16 +60,17 @@ export function reelHtml(): string {
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=block" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:1080px;height:1920px;overflow:hidden;background:${C.green}}
-#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Vazirmatn,sans-serif;color:${C.white};
+html,body{width:${F.w}px;height:${F.h}px;overflow:hidden;background:${C.green}}
+#stage{position:relative;width:${F.w}px;height:${F.h}px;overflow:hidden;font-family:Vazirmatn,sans-serif;color:${C.white};
   background:radial-gradient(120% 70% at 80% 0%,#0b4a42 0%,${C.green} 55%,#042621 100%)}
 .grid{position:absolute;inset:0;background-image:linear-gradient(to right,rgba(250,255,254,.05) 1px,transparent 1px),linear-gradient(to bottom,rgba(250,255,254,.05) 1px,transparent 1px);background-size:72px 72px}
-.brand{position:absolute;top:70px;left:70px;display:flex;align-items:center;gap:16px;font-family:"JetBrains Mono",monospace;letter-spacing:.25em;font-size:22px;color:${C.white}}
+.brand{position:absolute;top:${F.brandTop}px;left:70px;display:flex;align-items:center;gap:16px;font-family:"JetBrains Mono",monospace;letter-spacing:.25em;font-size:22px;color:${C.white}}
 .brand b{color:${C.lime}}
-#cap{position:absolute;top:170px;left:70px;right:70px;direction:rtl;text-align:right}
-#cap p{position:absolute;right:0;left:0;font-size:68px;font-weight:800;line-height:1.35}
+#cap{position:absolute;top:${F.capTop}px;left:70px;right:70px;direction:rtl;text-align:right}
+#cap p{position:absolute;right:0;left:0;font-size:${F.capSize}px;font-weight:800;line-height:1.35}
 #cap p span{background:linear-gradient(transparent 70%,rgba(198,219,98,.55) 70%)}
-#phone{position:absolute;left:50%;top:480px;width:640px;height:1130px;margin-left:-320px;border-radius:76px;border:16px solid #0d1f1b;background:#000;overflow:hidden;
+#phoneWrap{position:absolute;left:50%;top:${F.phoneTop}px;width:640px;height:1130px;margin-left:-320px;transform:scale(${F.phoneScale});transform-origin:top center}
+#phone{position:absolute;inset:0;border-radius:76px;border:16px solid #0d1f1b;background:#000;overflow:hidden;
   box-shadow:40px 40px 0 -8px rgba(8,29,24,.55),0 40px 80px rgba(0,0,0,.4)}
 .screen{position:absolute;inset:0;direction:rtl;overflow:hidden}
 .light{background:#f4f6f5;color:#16231f}
@@ -72,12 +105,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:${C.green}}
 .cm{position:absolute;right:26px;left:26px;font-size:28px;padding:6px 0}
 .cm b{margin-left:10px}
 .reply{position:absolute;right:20px;left:20px;font-size:30px;padding:16px 20px;border-radius:20px;background:#fdecea;border:3px solid #e0675f;font-weight:700}
-#end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;direction:rtl}
-#bmark{width:420px;height:512px;overflow:visible}
+#end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:${F.endGap}px;direction:rtl}
+#bmark{width:${F.bmark}px;height:${Math.round((F.bmark * 500) / 412)}px;overflow:visible}
 #bars{display:flex;gap:7px;align-items:flex-end;height:60px;direction:ltr}
 .bar{display:block;height:60px;transform-origin:bottom}
-#tag{font-size:76px;font-weight:800;text-align:center}
-#cta{font-size:44px;font-weight:800;background:${C.lime};color:${C.ink};border-radius:999px;padding:22px 50px;box-shadow:12px 12px 0 ${C.ink}}
+#tag{font-size:${F.tag}px;font-weight:800;text-align:center}
+#cta{font-size:${F.cta}px;font-weight:800;background:${C.lime};color:${C.ink};border-radius:999px;padding:22px 50px;box-shadow:12px 12px 0 ${C.ink}}
 #cta span{direction:ltr;unicode-bidi:isolate;font-family:"Space Grotesk",sans-serif}
 #handle{font:500 30px "JetBrains Mono",monospace;letter-spacing:.2em;color:#a9c4bd;direction:ltr}
 </style></head><body><div id="stage">
@@ -85,7 +118,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:${C.green}}
 <div class="brand"><svg width="34" height="41" viewBox="-1 0 412 500"><path fill="${C.lime}" d="${B_PATH}"/></svg><span><b>Beer</b> Agency</span></div>
 <div id="cap">${lines.map((l, i) => `<p id="c${i}"><span>${l}</span></p>`).join("")}</div>
 
-<div id="phone">
+<div id="phoneWrap"><div id="phone">
   <div class="screen light" id="s1">
     <div class="status"><span>9:41</span><span>●●● 5G</span></div>
     <div class="pill"><span class="mag">🔍</span><span id="q"></span><span class="caret" id="caret"></span></div>
@@ -114,7 +147,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:${C.green}}
     <div class="cm" id="m3" style="top:790px"><b>niga</b> کەی دەکرێنەوە؟</div>
     <div class="reply" id="m4" style="top:860px"><b dir="ltr">your_cafe</b> نرخ لە دایرێکت 📩</div>
   </div>
-</div>
+</div></div>
 
 <div id="end">
   <svg id="bmark" viewBox="-1 0 412 500"><defs><linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset=".05" stop-color="${C.ink}" stop-opacity=".9"/><stop offset=".6" stop-color="${C.ink}" stop-opacity=".18"/><stop offset="1" stop-color="${C.ink}" stop-opacity="0"/></linearGradient><filter id="bl" x="-10%" y="-10%" width="130%" height="130%"><feGaussianBlur stdDeviation="6"/></filter></defs>

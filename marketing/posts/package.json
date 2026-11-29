@@ -7,8 +7,7 @@
     "render": "node --env-file-if-exists=../../.env --import tsx src/render.tsx",
     "typecheck": "tsc -p .",
     "export-admin": "node --import tsx src/export-admin.ts",
-    "video": "node --import tsx src/video.ts",
-    "feed-version": "node --import tsx src/feed-version.ts"
+    "video": "node --import tsx src/video.ts"
   },
   "devDependencies": {
     "@beer/config": "workspace:*",
