@@ -1,38 +1,124 @@
 /**
- * Renders the animated Reels to MP4 (H.264, 1080×1920, 30 fps, silent AAC track),
- * frame by frame in Chromium, so Kurdish text and timing are exact.
+ * Renders the animated Reels to MP4 (H.264 + AAC, 1080×1920, 30 fps), frame by frame in Chromium.
+ * Soundtrack = Kurdish voiceover (ElevenLabs, cached) + original music + sound effects.
+ * Scenes stretch automatically so each spoken line fits.
  *
- *   pnpm --filter @beer/posts video
+ *   pnpm --filter @beer/posts video              # needs ELEVENLABS_API_KEY in .env
+ *   pnpm --filter @beer/posts video --no-voice   # music + effects only
  *
- * Output: marketing/posts/out/<post folder>/reel.mp4 (add a trending sound in Instagram).
+ * Output: marketing/posts/out/<post folder>/reel.mp4
  */
 import { spawn } from "node:child_process";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import ffmpeg from "@ffmpeg-installer/ffmpeg";
 import { chromium } from "@playwright/test";
+import { speak, voiceConfig } from "./audio/elevenlabs";
+import * as S from "./audio/synth";
+import { Timeline } from "./audio/timeline";
 import { folderOf, posts } from "./posts";
 import * as reel01 from "./reels/reel-01";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.resolve(here, "../out");
 const FPS = 30;
+const noVoice = process.argv.includes("--no-voice");
 
 const reels = [{ n: 1, ...reel01 }];
 
-async function render(n: number, html: string, duration: number) {
-  const post = posts.find((p) => p.n === n);
-  if (!post) throw new Error(`No post ${n}`);
-  const dir = path.join(OUT, folderOf(post));
-  mkdirSync(dir, { recursive: true });
-  const file = path.join(dir, "reel.mp4");
+/** Decode any audio file to 44.1 kHz stereo float samples. */
+function decode(file: string): Promise<S.Stereo> {
+  return new Promise((resolve, reject) => {
+    const p = spawn(ffmpeg.path, [
+      "-loglevel",
+      "error",
+      "-i",
+      file,
+      "-f",
+      "f32le",
+      "-ac",
+      "2",
+      "-ar",
+      String(S.SR),
+      "-",
+    ]);
+    const chunks: Buffer[] = [];
+    let err = "";
+    p.stdout.on("data", (d) => chunks.push(d));
+    p.stderr.on("data", (d) => (err += d));
+    p.on("close", (code) => {
+      if (code !== 0) return reject(new Error(`decode failed: ${err}`));
+      const buf = Buffer.concat(chunks);
+      const n = buf.length / 8;
+      const l = new Float32Array(n);
+      const r = new Float32Array(n);
+      for (let i = 0; i < n; i++) {
+        l[i] = buf.readFloatLE(i * 8);
+        r[i] = buf.readFloatLE(i * 8 + 4);
+      }
+      resolve([l, r]);
+    });
+  });
+}
 
+async function render(reel: (typeof reels)[number]) {
+  const post = posts.find((p) => p.n === reel.n);
+  if (!post) throw new Error(`No post ${reel.n}`);
+  const dir = path.join(OUT, folderOf(post));
+  const voiceDir = path.join(dir, "voice");
+  mkdirSync(voiceDir, { recursive: true });
+
+  // 1. Voiceover clips (cached).
+  const clips: (S.Stereo | null)[] = [];
+  if (noVoice) {
+    reel.VOICE.forEach(() => clips.push(null));
+  } else {
+    const { voice, model } = voiceConfig();
+    console.log(`  voice: ElevenLabs ${model}, voice ${voice}, Sorani (ckb)`);
+    for (const [i, text] of reel.VOICE.entries()) {
+      const file = path.join(voiceDir, `line-${i + 1}.mp3`);
+      const called = await speak(text, file);
+      clips.push(await decode(file));
+      console.log(
+        `  line ${i + 1}: ${called ? "generated" : "cached"} (${(clips[i]![0].length / S.SR).toFixed(2)} s)`,
+      );
+    }
+  }
+
+  // 2. Stretch scenes to fit their lines.
+  const durations = reel.SCENES.map((s, i) => {
+    const base = s.end - s.start;
+    const clip = clips[i];
+    if (!clip) return base;
+    const lead = reel.VOICE_AT[i]! - s.start;
+    const tail = i === reel.SCENES.length - 1 ? 1.2 : 0.45;
+    return Math.max(base, lead + clip[0].length / S.SR + tail);
+  });
+  const tl = new Timeline(reel.SCENES, durations);
+  console.log(
+    `  length: ${tl.total.toFixed(1)} s (scenes ${durations.map((d) => d.toFixed(1)).join(" / ")})`,
+  );
+
+  // 3. Mix voice + music + effects.
+  const voiceBus = S.silence(tl.total + 0.5);
+  clips.forEach((c, i) => c && S.mix(voiceBus, c, tl.toReal(reel.VOICE_AT[i]!)));
+  const { music, sfx } = reel.soundtrack(tl);
+  if (!noVoice) S.duck(music, voiceBus, 0.6);
+  const out = S.silence(tl.total + 0.2);
+  S.mix(out, music, 0, noVoice ? 0.75 : 0.5);
+  S.mix(out, sfx, 0, noVoice ? 0.9 : 0.7);
+  S.mix(out, voiceBus, 0, 1.0);
+  S.master(out, 0.92);
+  const audioFile = path.join(dir, "soundtrack.wav");
+  writeFileSync(audioFile, S.wav(out));
+
+  // 4. Render frames and encode with the soundtrack.
+  const file = path.join(dir, "reel.mp4");
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
-  await page.setContent(html, { waitUntil: "networkidle" });
+  await page.setContent(reel.reelHtml(), { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
-
   const enc = spawn(ffmpeg.path, [
     "-y",
     "-loglevel",
@@ -43,11 +129,8 @@ async function render(n: number, html: string, duration: number) {
     String(FPS),
     "-i",
     "-",
-    "-f",
-    "lavfi",
     "-i",
-    "anullsrc=r=44100:cl=stereo",
-    "-shortest",
+    audioFile,
     "-c:v",
     "libx264",
     "-preset",
@@ -59,7 +142,8 @@ async function render(n: number, html: string, duration: number) {
     "-c:a",
     "aac",
     "-b:a",
-    "128k",
+    "192k",
+    "-shortest",
     "-movflags",
     "+faststart",
     file,
@@ -71,21 +155,21 @@ async function render(n: number, html: string, duration: number) {
       code === 0 ? res() : rej(new Error(`ffmpeg exited ${code}: ${err}`)),
     ),
   );
-
-  const frames = Math.round(duration * FPS);
+  const frames = Math.round(tl.total * FPS);
   for (let i = 0; i < frames; i++) {
     await page.evaluate(
       (t) => (window as unknown as { renderAt: (t: number) => void }).renderAt(t),
-      i / FPS,
+      tl.toAnim(i / FPS),
     );
     const png = await page.screenshot({ type: "png" });
     if (!enc.stdin.write(png)) await new Promise((r) => enc.stdin.once("drain", r));
-    if (i % FPS === 0) process.stdout.write(`\r  post ${n}: ${Math.round((i / frames) * 100)}%`);
+    if (i % FPS === 0)
+      process.stdout.write(`\r  post ${reel.n}: ${Math.round((i / frames) * 100)}%`);
   }
   enc.stdin.end();
   await done;
   await browser.close();
-  console.log(`\r✓ post ${n}: ${frames} frames → ${file}`);
+  console.log(`\r✓ post ${reel.n}: ${frames} frames, ${tl.total.toFixed(1)} s → ${file}`);
 }
 
-for (const r of reels) await render(r.n, r.reelHtml(), r.DURATION);
+for (const r of reels) await render(r);

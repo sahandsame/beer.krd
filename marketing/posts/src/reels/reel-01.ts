@@ -4,9 +4,9 @@
  * The page exposes window.renderAt(seconds); src/video.ts captures it frame by frame.
  */
 import { B_PATH, brandColors as C } from "@beer/ui/brand";
+import * as S from "../audio/synth";
+import type { Timeline } from "../audio/timeline";
 import { HANDLE, PHONE, posts, SITE } from "../posts";
-
-export const DURATION = 17;
 
 const post = posts.find((p) => p.n === 1);
 if (!post?.script) throw new Error("Post 1 script missing");
@@ -203,4 +203,97 @@ window.renderAt = (t) => {
 };
 window.renderAt(0);
 </script></body></html>`;
+}
+
+// ── Sound: voiceover, music and effects ──────────────────────
+
+/** Scene boundaries on the animation clock (see renderAt above). */
+export const SCENES = [
+  { start: 0, end: 2 },
+  { start: 2, end: 5 },
+  { start: 5, end: 9 },
+  { start: 9, end: 13 },
+  { start: 13, end: 17 },
+];
+
+/** Spoken Kurdish (Sorani) lines, one per scene. Numbers are written as words for the voice. */
+export const VOICE = [
+  "کڕیارێک لە گووگڵ بەدوای باشترین کافێدا دەگەڕێت…",
+  "ڕکابەرەکەت دەردەکەوێت… بەڵام تۆ نا.",
+  "مینیو، شوێن، داواکردن بە واتساپ… هەمووی لە یەک شوێندا.",
+  "تۆش هێشتا دەڵێیت: نرخ لە دایرێکت.",
+  "ماڵپەڕەکەت لە پێنج ڕۆژدا ئامادە دەکەین. ئێستا نامەمان بۆ بنێرە. ئاژانسی بیر.",
+];
+
+/** When each line starts, on the animation clock (a beat after its scene begins). */
+export const VOICE_AT = [0.25, 2.2, 5.6, 9.3, 13.6];
+
+/** Original music bed + sound effects, laid out on the real (stretched) timeline. */
+export function soundtrack(tl: Timeline): { music: S.Stereo; sfx: S.Stereo } {
+  const T = tl.total;
+  const music = S.silence(T + 0.5);
+  const sfx = S.silence(T + 0.5);
+  const at = (a: number) => tl.toReal(a);
+
+  // Music: 100 BPM, Am – F – C – G, resolving to C major on the end card.
+  const beat = 0.6;
+  const bar = beat * 4;
+  const endCard = at(13.4);
+  const drumsFrom = at(2);
+  const chords: Array<{ root: number; notes: number[] }> = [
+    { root: 45, notes: [57, 60, 64] },
+    { root: 41, notes: [53, 57, 60] },
+    { root: 48, notes: [60, 64, 67] },
+    { root: 43, notes: [55, 59, 62] },
+  ];
+  for (let b = 0, t0 = 0; t0 < endCard - 0.05; b++, t0 += bar) {
+    const len = Math.min(bar, endCard - t0);
+    const c = chords[b % chords.length]!;
+    S.pad(music, t0, len, c.notes, 0.07);
+    for (let q = 0; q < 4; q++) {
+      const t = t0 + q * beat;
+      if (t >= endCard) break;
+      S.bass(music, t, beat * 0.9, c.root, q % 2 === 0 ? 0.2 : 0.14);
+      S.pluck(music, t + beat / 2, c.notes[(q + b) % 3]! + 12, 0.05, q % 2 ? 0.4 : -0.4);
+      for (const h of [0, 0.5]) S.hat(music, t + h * beat, h ? 0.08 : 0.11, 0.3);
+      if (t >= drumsFrom) {
+        if (q === 0 || q === 2) S.kick(music, t, 0.75);
+        if (q === 1 || q === 3) S.snare(music, t, 0.28);
+      }
+    }
+  }
+  S.riser(music, endCard - 1.1, 1.1, 0.14);
+  S.pad(music, endCard, T - endCard, [60, 64, 67, 72], 0.1);
+  S.bass(music, endCard, 1.5, 36, 0.3);
+
+  // Effects, synced to the animation.
+  const query = "باشترین کافێ لە هەولێر";
+  for (let k = 1; k <= query.length; k++)
+    S.click(sfx, at(0.35 + 1.35 * (k / query.length)) - 0.01, 0.16);
+  S.whoosh(sfx, at(0), 0.5, 0.18);
+  S.whoosh(sfx, at(1.85), 0.45, 0.16, false);
+  [2.05, 2.27, 2.49].forEach((a, i) => S.pop(sfx, at(a), 0.16, 1 + i * 0.12));
+  S.ping(sfx, at(2.95), 0.1, 91);
+  S.buzz(sfx, at(3.5), 0.12);
+  S.click(sfx, at(5.0), 0.3);
+  S.whoosh(sfx, at(5.4), 0.45, 0.2);
+  [5.9, 6.7, 7.5].forEach((a, i) => S.pop(sfx, at(a), 0.15, 0.9 + i * 0.15));
+  S.whoosh(sfx, at(9.0), 0.45, 0.2);
+  [9.6, 10.05, 10.5, 10.95].forEach((a, i) => S.ping(sfx, at(a), 0.13, 84 + (i % 2) * 3));
+  S.buzz(sfx, at(11.6), 0.14);
+  S.whoosh(sfx, at(13.0), 0.6, 0.24, false);
+  S.impact(sfx, endCard, 0.55);
+  S.chime(sfx, at(13.6), [72, 76, 79, 84], 0.1);
+  for (let i = 0; i < 27; i++) S.click(sfx, at(14.0 + i * 0.025), 0.05);
+  [14.4, 15.0].forEach((a) => S.pop(sfx, at(a), 0.12, 1.2));
+
+  // Fade the whole bed out at the end.
+  const fade = 1.2;
+  for (const ch of music) {
+    for (let i = 0; i < ch.length; i++) {
+      const t = i / S.SR;
+      if (t > T - fade) ch[i]! *= Math.max(0, (T - t) / fade);
+    }
+  }
+  return { music, sfx };
 }
