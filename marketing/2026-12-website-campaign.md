@@ -1,7 +1,7 @@
 # December 2026: "Your business deserves a website" campaign
 
 **Goal:** get businesses in Kurdistan to message Beer Agency about websites and systems from **$100 up to $5,000**. The cheap packages bring volume; the bigger ones (company sites with an admin panel, online stores, custom systems) bring most of the revenue.
-**Length:** Saturday 28 November to Saturday 26 December 2026, **2 posts every 3 days** (20 posts). The $100 keeps promoting the last post until about 27 December.
+**Length:** Sunday 29 November to Sunday 27 December 2026, **2 posts every 3 days** (20 posts). The $100 keeps promoting the last post until about 28 December.
 **Ad budget:** **$100** for the month, already set to promote the newest post automatically
 **Main channel:** Instagram [@beeragencyy](https://www.instagram.com/beeragencyy/), which has 6,495 followers. Facebook has 15 followers, so it only gets cross-posts and the ads.
 **Where leads land:** WhatsApp **+964 771 881 3535** and the website form at `beer.krd/ckb/contact?service=web-software`
@@ -46,17 +46,17 @@ Six tiers from $100 to $5,000. These are suggestions; change the numbers if they
 
 - **Every package:** state clearly whether the domain (.com) and hosting for the first year are included, and what the yearly renewal costs. Hidden yearly fees are the number one trust killer.
 - **Tiers 4 to 6:** sell them with a **paid plan in milestones** (for example 40% to start, 40% at the preview, 20% at launch) and a **support plan** after launch (monthly or yearly). Recurring support is where steady income comes from.
-- **Don't advertise exact prices for tiers 4 to 6.** Use "from $800", "from $1,500" and "from $3,000", then quote after a free consultation.
+- **Prices are never shown in posts.** The prices above are for WhatsApp replies and the website's pricing page. For tiers 4 to 6, quote only after a free consultation.
 - **December launch offer:** "Only **10 websites** in December at launch prices" for tiers 1 to 3 gives the campaign real urgency; keep the number honest. For tiers 4 to 6, the offer is a **free consultation in December**, with launch in early 2027.
 
-## 4. Before the first post on Sat 28 Nov (prep checklist)
+## 4. Before the first post on Sun 29 Nov (prep checklist)
 
 - [ ] Confirm the prices and what's included (section 3).
 - [ ] Prepare the **demos** the posts need, all clearly labelled as demos. They are the "proof" while there are no client case studies.
-  - a café with a QR menu: needed by **Tue 1 Dec** (post 3, before/after) and Fri 4 Dec (post 5);
-  - a salon or clinic with WhatsApp booking: by **Mon 7 Dec** (post 7);
-  - a screen recording of the **beer.krd admin panel**: edit a price, upload a photo, read a lead: by **Tue 8 Dec** (posts 8 and 14);
-  - a small **online store** demo with cart and orders dashboard: by **Sun 13 Dec** (post 11).
+  - a café with a QR menu: needed by **Wed 2 Dec** (post 3, before/after) and Sat 5 Dec (post 5);
+  - a salon or clinic with WhatsApp booking: by **Tue 8 Dec** (post 7);
+  - a screen recording of the **beer.krd admin panel**: edit a price, upload a photo, read a lead: by **Wed 9 Dec** (posts 8 and 14);
+  - a small **online store** demo with cart and orders dashboard: by **Mon 14 Dec** (post 11).
 
   Posts 1, 2 and 4 need no demos, so the first days can start right away.
 - [ ] Write a **one-page proposal template** for big projects: scope, timeline, milestones 40/40/20, support plan.
@@ -72,14 +72,14 @@ Six tiers from $100 to $5,000. These are suggestions; change the numbers if they
 
   ("Websites and systems for your business, $100 to $5,000. Send us a message.") Add a link to `beer.krd/ckb/contact?service=web-software`.
 
-## 5. Content calendar (20 posts, 2 every 3 days, from 28 November)
+## 5. Content calendar (20 posts, 2 every 3 days, from 29 November)
 
-- **Rhythm:** post, post, rest, repeated from Saturday 28 November to Saturday 26 December. Rest days: 30 Nov, 3, 6, 9, 12, 15, 18, 21 and 24 Dec. That's **20 feed posts**. Post between **8:30 and 9:30 pm**, when Kurdish audiences are most active.
+- **Rhythm:** post, post, rest, repeated from Sunday 29 November to Sunday 27 December. Rest days: 1, 4, 7, 10, 13, 16, 19, 22 and 25 Dec. That's **20 feed posts**. Post between **8:30 and 9:30 pm**, when Kurdish audiences are most active.
 - **Every post becomes the ad** (see section 6), so every post needs a clear first line, an offer or price, and the WhatsApp call to action. No filler posts.
-- **Stories:** 2 or 3 a day: reshare the day's post, behind-the-scenes, "message us". Stories aren't promoted. There's one extra Story with a poll on Mon 30 Nov (a rest day).
+- **Stories:** 2 or 3 a day: reshare the day's post, behind-the-scenes, "message us". Stories aren't promoted. There's one extra Story with a poll on Tue 1 Dec (a rest day).
 - **Formats:** Reels for reach, carousels for explaining and pricing, single images for offers.
 - **Language:** every caption in **Kurdish (Sorani)**, with one line in Arabic for Arab-speaking business owners.
-- **Prices:** packages 1 to 3 are shown with exact prices; 4 to 6 as "from $800", "from $1,500" and "from $3,000", with a free consultation.
+- **No prices in the posts.** Posts show packages, what's included and delivery times, never prices. Prices are given in WhatsApp, after asking what the client needs (section 7).
 - **Every post ends with the same call to action:**
   > 📩 نامە بنێرە یان واتساپ: 0771 881 3535
 
@@ -87,54 +87,54 @@ Six tiers from $100 to $5,000. These are suggestions; change the numbers if they
 
 The images, captions and Reel scripts for every post are generated in `marketing/posts` (section 9).
 
-### 28 Nov to 2 Dec: the problem, then the offer
+### 29 Nov to 3 Dec: the problem, then the offer
 
 | #   | Date       | Format   | Headline (Kurdish)                  | What it is                                                                                                        |
 | --- | ---------- | -------- | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| 1   | Sat 28 Nov | Reel     | «ئینستاگرامەکەت ماڵپەڕ نییە.»       | A customer searches Google, finds the competitor's website, and the business that's only on Instagram loses them. |
-| 2   | Sun 29 Nov | Carousel | «بۆچی بزنسەکەت پێویستی بە ماڵپەڕە؟» | Five reasons a small business needs a website.                                                                    |
-| 3   | Tue 1 Dec  | Reel     | «هەمان کافێ، دوو ئەنجامی جیاواز.»   | Split screen: the same café with Instagram only, then with a website (demo).                                      |
-| 4   | Wed 2 Dec  | Carousel | «لە $100 تا $5,000»                 | All six packages, one slide each, with prices and delivery times.                                                 |
+| 1   | Sun 29 Nov | Reel     | «ئینستاگرامەکەت ماڵپەڕ نییە.»       | A customer searches Google, finds the competitor's website, and the business that's only on Instagram loses them. |
+| 2   | Mon 30 Nov | Carousel | «بۆچی بزنسەکەت پێویستی بە ماڵپەڕە؟» | Five reasons a small business needs a website.                                                                    |
+| 3   | Wed 2 Dec  | Reel     | «هەمان کافێ، دوو ئەنجامی جیاواز.»   | Split screen: the same café with Instagram only, then with a website (demo).                                      |
+| 4   | Thu 3 Dec  | Carousel | «شەش پاکێج بۆ هەر بزنسێک»           | All six packages, one slide each, with what's included and delivery time (no prices).                             |
 
-### 4 to 11 Dec: what you get, small and big
+### 5 to 12 Dec: what you get, small and big
 
 | #   | Date       | Format       | Headline (Kurdish)                  | What it is                                                                            |
 | --- | ---------- | ------------ | ----------------------------------- | ------------------------------------------------------------------------------------- |
-| 5   | Fri 4 Dec  | Reel         | «مینیوی QR بۆ چێشتخانەکەت»          | QR menu demo: scan, switch language, order on WhatsApp.                               |
-| 6   | Sat 5 Dec  | Single image | «بە $100 چی وەردەگریت؟»             | Checklist of the $100 Starter package.                                                |
-| 7   | Mon 7 Dec  | Reel         | «نۆرە گرتن بە واتساپ»               | Salon/clinic demo: services, prices, «Book on WhatsApp».                              |
-| 8   | Tue 8 Dec  | Reel         | «ماڵپەڕێک کە خۆت کۆنترۆڵی دەکەیت»   | The Pro tier: the admin panel. Change a price and it's live instantly.                |
-| 9   | Thu 10 Dec | Carousel     | «لە نامەیەکەوە تا ماڵپەڕێکی ئامادە» | The four-step process, from first message to launch.                                  |
-| 10  | Fri 11 Dec | Carousel     | «ناوی بزنسەکەت لەسەر ئینتەرنێت»     | Your business's own name on the internet: a .com domain instead of an Instagram link. |
+| 5   | Sat 5 Dec  | Reel         | «مینیوی QR بۆ چێشتخانەکەت»          | QR menu demo: scan, switch language, order on WhatsApp.                               |
+| 6   | Sun 6 Dec  | Single image | «پاکێجی دەستپێک چی لەخۆ دەگرێت؟»    | Checklist of what the Starter package includes.                                       |
+| 7   | Tue 8 Dec  | Reel         | «نۆرە گرتن بە واتساپ»               | Salon/clinic demo: services, prices, «Book on WhatsApp».                              |
+| 8   | Wed 9 Dec  | Reel         | «ماڵپەڕێک کە خۆت کۆنترۆڵی دەکەیت»   | The Pro tier: the admin panel. Change a price and it's live instantly.                |
+| 9   | Fri 11 Dec | Carousel     | «لە نامەیەکەوە تا ماڵپەڕێکی ئامادە» | The four-step process, from first message to launch.                                  |
+| 10  | Sat 12 Dec | Carousel     | «ناوی بزنسەکەت لەسەر ئینتەرنێت»     | Your business's own name on the internet: a .com domain instead of an Instagram link. |
 
-### 13 to 20 Dec: objections, proof and bigger projects
+### 14 to 21 Dec: objections, proof and bigger projects
 
 | #   | Date       | Format       | Headline (Kurdish)                 | What it is                                                                        |
 | --- | ---------- | ------------ | ---------------------------------- | --------------------------------------------------------------------------------- |
-| 11  | Sun 13 Dec | Reel         | «فرۆشگای خۆت، بێ کۆمیشن»           | Online-store demo: products, cart, order, orders dashboard.                       |
-| 12  | Mon 14 Dec | Reel         | «ماڵپەڕ گرانە؟»                    | Objection: are websites expensive? $150 a year is about $0.40 a day.              |
-| 13  | Wed 16 Dec | Carousel     | «پرسیارە باوەکان»                  | Common questions: domain, languages, editing, support, paying in stages.          |
-| 14  | Thu 17 Dec | Reel         | «ماڵپەڕی خۆمان بە ٣ زمان دروستکرد» | Behind the scenes: beer.krd in Kurdish, Arabic and English, plus the admin panel. |
-| 15  | Sat 19 Dec | Carousel     | «سیستەمی تایبەت بۆ کۆمپانیاکەت»    | Custom systems: booking, delivery dashboards, staff panels, reports.              |
-| 16  | Sun 20 Dec | Single image | «تەنها ١٠ شوێن بۆ دیسەمبەر»        | Only 10 places in December for packages 1–3; free consultation for 4–6.           |
+| 11  | Mon 14 Dec | Reel         | «فرۆشگای خۆت، بێ کۆمیشن»           | Online-store demo: products, cart, order, orders dashboard.                       |
+| 12  | Tue 15 Dec | Reel         | «ماڵپەڕ خەرجییە یان وەبەرهێنان؟»   | Objection: is a website worth it? It works for you 24/7, even while you sleep.    |
+| 13  | Thu 17 Dec | Carousel     | «پرسیارە باوەکان»                  | Common questions: domain, languages, editing, support, paying in stages.          |
+| 14  | Fri 18 Dec | Reel         | «ماڵپەڕی خۆمان بە ٣ زمان دروستکرد» | Behind the scenes: beer.krd in Kurdish, Arabic and English, plus the admin panel. |
+| 15  | Sun 20 Dec | Carousel     | «سیستەمی تایبەت بۆ کۆمپانیاکەت»    | Custom systems: booking, delivery dashboards, staff panels, reports.              |
+| 16  | Mon 21 Dec | Single image | «تەنها ١٠ شوێن بۆ دیسەمبەر»        | Only 10 places in December for packages 1–3; free consultation for 4–6.           |
 
-### 22 to 26 Dec: proof and year-end urgency
+### 23 to 27 Dec: proof and year-end urgency
 
 | #   | Date       | Format       | Headline (Kurdish)                 | What it is                                                                 |
 | --- | ---------- | ------------ | ---------------------------------- | -------------------------------------------------------------------------- |
-| 17  | Tue 22 Dec | Carousel     | «یەکەم کڕیارمان: خۆمان»            | Case study. Uses beer.krd itself; swap in a December client if one agrees. |
-| 18  | Wed 23 Dec | Reel         | «ساڵی نوێ بە ماڵپەڕەوە دەست پێبکە» | Fast montage of all the demos with a 2027 countdown.                       |
-| 19  | Fri 25 Dec | Carousel     | «بزنسەکەت کام پاکێجی پێویستە؟»     | Decision guide: which package fits which business.                         |
-| 20  | Sat 26 Dec | Single image | «دوایین شوێنەکانی دیسەمبەر»        | The last December places (final post). Also share it to your Story.        |
+| 17  | Wed 23 Dec | Carousel     | «یەکەم کڕیارمان: خۆمان»            | Case study. Uses beer.krd itself; swap in a December client if one agrees. |
+| 18  | Thu 24 Dec | Reel         | «ساڵی نوێ بە ماڵپەڕەوە دەست پێبکە» | Fast montage of all the demos with a 2027 countdown.                       |
+| 19  | Sat 26 Dec | Carousel     | «بزنسەکەت کام پاکێجی پێویستە؟»     | Decision guide: which package fits which business.                         |
+| 20  | Sun 27 Dec | Single image | «دوایین شوێنەکانی دیسەمبەر»        | The last December places (final post). Also share it to your Story.        |
 
-**Extra Story (not promoted):** Mon 30 Nov, a poll «بزنسەکەت ماڵپەڕی هەیە؟» (Does your business have a website?). Reply to everyone who answers "No".
+**Extra Story (not promoted):** Tue 1 Dec, a poll «بزنسەکەت ماڵپەڕی هەیە؟» (Does your business have a website?). Reply to everyone who answers "No".
 
 ## 6. How the $100 works (automatic promotion)
 
 You've already set **$100 for the month** to promote the newest post automatically. Each new post takes over as the ad until the next one goes up.
 
 - **About $3.30 a day, roughly $5 per post.** With "post, post, rest", the **first post of each pair runs about 1 day and the second about 2 days**, because nothing replaces it on the rest day. That's why the stronger post of each pair is placed second, for example the packages carousel (post 4) and the domain post (post 10).
-- **Check the promotion settings once**, before the first post on Sat 28 Nov:
+- **Check the promotion settings once**, before the first post on Sun 29 Nov:
   - **Goal:** messages (WhatsApp or Instagram Direct) if it's offered. Otherwise website visits to `beer.krd/ckb/pricing`.
   - **Audience:** Erbil, Sulaymaniyah and Duhok, ages 22 to 55, Kurdish and Arabic. Or the automatic audience, if the results are good.
   - **Placements:** Instagram Feed, Reels and Stories, plus Facebook Feed.
@@ -184,10 +184,10 @@ Log every serious conversation as a lead in **admin.beer.krd → Leads** (status
 
 | Week            | Spend (≈$3.30/day) | Posts    | Conversations (small / big) | Cost/conversation | Qualified | Consultations booked | Won (small / big) | Revenue |
 | --------------- | ------------------ | -------- | --------------------------- | ----------------- | --------- | -------------------- | ----------------- | ------- |
-| 28 Nov to 4 Dec | ≈$23               | 1 to 5   |                             |                   |           |                      |                   |         |
-| 5 to 11 Dec     | ≈$23               | 6 to 10  |                             |                   |           |                      |                   |         |
-| 12 to 18 Dec    | ≈$23               | 11 to 14 |                             |                   |           |                      |                   |         |
-| 19 to 27 Dec    | ≈$31               | 15 to 20 |                             |                   |           |                      |                   |         |
+| 29 Nov to 5 Dec | ≈$23               | 1 to 5   |                             |                   |           |                      |                   |         |
+| 6 to 12 Dec     | ≈$23               | 6 to 10  |                             |                   |           |                      |                   |         |
+| 13 to 19 Dec    | ≈$23               | 11 to 14 |                             |                   |           |                      |                   |         |
+| 20 to 28 Dec    | ≈$31               | 15 to 20 |                             |                   |           |                      |                   |         |
 | **Total**       | **$100**           | **20**   |                             |                   |           |                      |                   |         |
 
 **After the month:** keep the best 2 creatives running at a small budget, keep following up on open big-project proposals, turn the December clients into portfolio case studies, and switch on the website's Work section (Admin → Settings).

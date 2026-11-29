@@ -206,7 +206,7 @@ export default async function CampaignPage() {
             value: started ? String(daysLeft) : CAMPAIGN.start,
           },
           { label: "Leads since start", value: String(leadCount?.n ?? 0), href: "/leads" },
-          { label: "Dates", value: "28 Nov – 26 Dec" },
+          { label: "Dates", value: CAMPAIGN.dates },
         ].map((s) => {
           const body = (
             <>

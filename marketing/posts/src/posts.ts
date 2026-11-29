@@ -1,7 +1,7 @@
 /**
- * Website campaign, Sat 28 Nov to Sat 26 Dec 2026: every post's slides, caption and (for Reels) shooting script.
+ * Website campaign, Sun 29 Nov to Sun 27 Dec 2026: every post's slides, caption and (for Reels) shooting script.
  * Plan and rationale: marketing/2026-12-website-campaign.md
- * Prices come from the website's own package data, so posts and site never disagree.
+ * Package names and contents come from the website's package data. Posts show no prices.
  */
 import { seedBlocks } from "@beer/db/seed-data";
 
@@ -54,7 +54,7 @@ export type Post = {
 const CTA: Slide = {
   kind: "cta",
   title: "نامە بنێرە یان واتساپ",
-  sub: "ماڵپەڕ و سیستەم لە $100 تا $5,000",
+  sub: "ماڵپەڕ، فرۆشگا و سیستەم بۆ هەر بزنسێک",
 };
 
 export const TAGS =
@@ -64,7 +64,7 @@ const allPosts: Post[] = [
   // ── Week 1: the problem ─────────────────────────────────────────
   {
     n: 1,
-    date: "Sat 28 Nov",
+    date: "Sun 29 Nov",
     slug: "instagram-is-not-a-website",
     format: "Reel",
     size: "tall",
@@ -80,8 +80,8 @@ const allPosts: Post[] = [
       },
     ],
     caption:
-      "کڕیارەکانت پێش ئەوەی بێن، لە گووگڵ بەدوایتدا دەگەڕێن. 🔎\nئەگەر ماڵپەڕت نەبێت، ڕکابەرەکەت دەیانبات.\n\nماڵپەڕێکی سادە و جوان بۆ بزنسەکەت لە ٥ ڕۆژدا، لە $100ـەوە.",
-    captionAr: "عملاؤك يبحثون عنك في جوجل قبل أن يأتوا. موقعك جاهز خلال 5 أيام، ابتداءً من 100$.",
+      "کڕیارەکانت پێش ئەوەی بێن، لە گووگڵ بەدوایتدا دەگەڕێن. 🔎\nئەگەر ماڵپەڕت نەبێت، ڕکابەرەکەت دەیانبات.\n\nماڵپەڕێکی سادە و جوان بۆ بزنسەکەت، ئامادە لە ٥ ڕۆژدا.",
+    captionAr: "عملاؤك يبحثون عنك في جوجل قبل أن يأتوا. موقعك جاهز خلال 5 أيام.",
     script: [
       {
         time: "0–2s",
@@ -110,14 +110,14 @@ const allPosts: Post[] = [
       {
         time: "13–17s",
         visual: "Beer logo animation, then the phone number.",
-        text: "ماڵپەڕەکەت لە ٥ ڕۆژدا · لە $100ـەوە",
-        textEn: "Your website in 5 days · from $100",
+        text: "ماڵپەڕەکەت لە ٥ ڕۆژدا",
+        textEn: "Your website in 5 days",
       },
     ],
   },
   {
     n: 2,
-    date: "Sun 29 Nov",
+    date: "Mon 30 Nov",
     slug: "5-reasons",
     format: "Carousel",
     size: "feed",
@@ -168,7 +168,7 @@ const allPosts: Post[] = [
   },
   {
     n: 3,
-    date: "Tue 1 Dec",
+    date: "Wed 2 Dec",
     slug: "before-after",
     format: "Reel",
     size: "tall",
@@ -214,15 +214,15 @@ const allPosts: Post[] = [
       {
         time: "16–19s",
         visual: "Beer logo, phone number.",
-        text: "مینیو و ماڵپەڕ لە $300ـەوە",
-        textEn: "Menu sites from $300",
+        text: "مینیوی دیجیتاڵ بۆ کافێ و چێشتخانە",
+        textEn: "Digital menus for cafés and restaurants",
       },
     ],
     note: "Record the café demo site on a phone. Keep the «DEMO» label visible.",
   },
   {
     n: 0,
-    date: "Mon 30 Nov · Story only",
+    date: "Tue 1 Dec · Story only",
     slug: "story-poll",
     format: "Story",
     size: "tall",
@@ -239,31 +239,31 @@ const allPosts: Post[] = [
   // ── Week 2: the offer ───────────────────────────────────────────
   {
     n: 4,
-    date: "Wed 2 Dec",
+    date: "Thu 3 Dec",
     slug: "100-to-5000",
     format: "Carousel",
     size: "feed",
     ad: "Auto-promoted (≈$5 while it's the newest post)",
-    about: "All six packages, one slide each, with prices and delivery times.",
+    about: "All six packages, one slide each, with what's included and delivery time (no prices).",
     slides: [
       {
         kind: "hook",
         eyebrow: "پاکێجەکان",
-        title: "لە $100 تا $5,000",
-        sub: "ماڵپەڕ و سیستەم بۆ هەر بزنسێک",
+        title: "شەش پاکێج بۆ هەر بزنسێک",
+        sub: "لە ماڵپەڕێکی یەک پەڕەییەوە تا سیستەمی تایبەت",
       },
       { kind: "ladder", title: "شەش پاکێج، یەک ستاندارد" },
       ...packages.map((_, i) => ({ kind: "package", tier: i }) as Slide),
       { kind: "cta", title: "نازانیت کامیان؟", sub: "نامەمان بۆ بنێرە، بەخۆڕایی ڕێنماییت دەکەین." },
     ],
     caption:
-      "لە ماڵپەڕێکی یەک پەڕەییەوە تا سیستەمێکی تەواو بۆ کۆمپانیاکەت. 🖥️\nهەموو نرخەکان ڕوونن، هیچ پارەیەکی شاراوە نییە.\n\nبۆ پڕۆژە گەورەکان یەکەم ڕاوێژ بەخۆڕاییە.\nهەموو وردەکاری: beer.krd/ckb/pricing",
+      "لە ماڵپەڕێکی یەک پەڕەییەوە تا سیستەمێکی تەواو بۆ کۆمپانیاکەت. 🖥️\nبۆ نرخ و وردەکاری نامەمان بۆ بنێرە، بەپێی پێویستییەکەت پێت دەڵێین.\n\nبۆ پڕۆژە گەورەکان یەکەم ڕاوێژ بەخۆڕاییە.\nزیاتر: beer.krd",
     captionAr:
-      "من موقع بصفحة واحدة إلى نظام متكامل لشركتك، من 100$ إلى 5,000$. الاستشارة الأولى للمشاريع الكبيرة مجانية.",
+      "من موقع بصفحة واحدة إلى نظام متكامل لشركتك. راسلنا لنقترح عليك الباقة المناسبة، والاستشارة الأولى للمشاريع الكبيرة مجانية.",
   },
   {
     n: 5,
-    date: "Fri 4 Dec",
+    date: "Sat 5 Dec",
     slug: "qr-menu",
     format: "Reel",
     size: "tall",
@@ -279,9 +279,9 @@ const allPosts: Post[] = [
       },
     ],
     caption:
-      "مینیوی کاغەز کۆن دەبێت و نرخەکان دەگۆڕێن. 🍽️\nبە مینیوی QR خۆت نرخ و بەرهەمەکان نوێ دەکەیتەوە، بە ٣ زمان، و کڕیار ڕاستەوخۆ بە واتساپ داوا دەکات.\n\nلە $300ـەوە · ئامادە لە ٧–١٠ ڕۆژدا",
+      "مینیوی کاغەز کۆن دەبێت و نرخەکان دەگۆڕێن. 🍽️\nبە مینیوی QR خۆت نرخ و بەرهەمەکان نوێ دەکەیتەوە، بە ٣ زمان، و کڕیار ڕاستەوخۆ بە واتساپ داوا دەکات.\n\nئامادە لە ٧–١٠ ڕۆژدا",
     captionAr:
-      "قائمة QR لمطعمك بثلاث لغات، تحدّثها بنفسك، والطلب مباشرة عبر واتساب. ابتداءً من 300$.",
+      "قائمة QR لمطعمك بثلاث لغات، تحدّثها بنفسك، والطلب مباشرة عبر واتساب. جاهزة خلال 7–10 أيام.",
     script: [
       {
         time: "0–2s",
@@ -313,22 +313,27 @@ const allPosts: Post[] = [
         text: "نرخەکان خۆت دەگۆڕیت",
         textEn: "You change the prices yourself",
       },
-      { time: "16–18s", visual: "Beer logo + number.", text: "لە $300ـەوە", textEn: "From $300" },
+      {
+        time: "16–18s",
+        visual: "Beer logo + number.",
+        text: "ئامادە لە ٧–١٠ ڕۆژدا",
+        textEn: "Ready in 7–10 days",
+      },
     ],
     note: "Needs the café QR-menu demo.",
   },
   {
     n: 6,
-    date: "Sat 5 Dec",
+    date: "Sun 6 Dec",
     slug: "what-100-gets-you",
     format: "Single image",
     size: "feed",
     ad: "Auto-promoted (≈$5 while it's the newest post)",
-    about: "Checklist of the $100 Starter package.",
+    about: "Checklist of what the Starter package includes.",
     slides: [
       {
         kind: "list",
-        title: "بە $100 چی وەردەگریت؟",
+        title: "پاکێجی دەستپێک چی لەخۆ دەگرێت؟",
         items: [
           "ماڵپەڕێکی یەک پەڕەیی، گونجاو بۆ مۆبایل",
           "دوگمەی واتساپ و پەیوەندی",
@@ -336,16 +341,17 @@ const allPosts: Post[] = [
           "بەستەری سۆشیال میدیا",
           "ئامادە لە ٥ ڕۆژدا",
         ],
-        note: "پاکێجی دەستپێک · $100 – $150",
+        note: "بچووکترین هەنگاو بۆ سەر ئینتەرنێت",
       },
     ],
     caption:
-      "گەورەترین هەنگاو، یەکەم هەنگاوە. ✅\nبە $100 بزنسەکەت لەسەر ئینتەرنێت دەبێت، بە ماڵپەڕێکی جوان کە خەڵک دەتدۆزنەوە و پەیوەندیت پێوە دەکەن.",
-    captionAr: "بـ 100$ يصبح لعملك موقع جميل يجدك من خلاله الناس ويتواصلون معك، جاهز خلال 5 أيام.",
+      "گەورەترین هەنگاو، یەکەم هەنگاوە. ✅\nبە پاکێجی دەستپێک بزنسەکەت لەسەر ئینتەرنێت دەبێت، بە ماڵپەڕێکی جوان کە خەڵک دەتدۆزنەوە و پەیوەندیت پێوە دەکەن.",
+    captionAr:
+      "مع باقة البداية يصبح لعملك موقع جميل يجدك من خلاله الناس ويتواصلون معك، جاهز خلال 5 أيام.",
   },
   {
     n: 7,
-    date: "Mon 7 Dec",
+    date: "Tue 8 Dec",
     slug: "whatsapp-booking",
     format: "Reel",
     size: "tall",
@@ -361,8 +367,8 @@ const allPosts: Post[] = [
       },
     ],
     caption:
-      "کڕیار خزمەتگوزارییەکان و نرخەکان دەبینێت، کاتێک هەڵدەبژێرێت و بە یەک کلیک نۆرە دەگرێت. 💇‍♀️\nتۆش هەموو نۆرەکان لە واتساپ وەردەگریت.\n\nماڵپەڕی بزنس لە $250ـەوە",
-    captionAr: "حجز المواعيد عبر واتساب مباشرة من موقعك. مواقع الأعمال ابتداءً من 250$.",
+      "کڕیار خزمەتگوزارییەکان و نرخەکان دەبینێت، کاتێک هەڵدەبژێرێت و بە یەک کلیک نۆرە دەگرێت. 💇‍♀️\nتۆش هەموو نۆرەکان لە واتساپ وەردەگریت.\n\nئامادە لە ٧–١٠ ڕۆژدا",
+    captionAr: "حجز المواعيد عبر واتساب مباشرة من موقعك. جاهز خلال 7–10 أيام.",
     script: [
       {
         time: "0–3s",
@@ -388,13 +394,18 @@ const allPosts: Post[] = [
         text: "نۆرەکان دەگەنە واتساپەکەت",
         textEn: "Bookings land in your WhatsApp",
       },
-      { time: "14–16s", visual: "Beer logo + number.", text: "لە $250ـەوە", textEn: "From $250" },
+      {
+        time: "14–16s",
+        visual: "Beer logo + number.",
+        text: "نۆرەکانت ڕێک بخە",
+        textEn: "Organize your bookings",
+      },
     ],
     note: "Needs the salon/clinic demo.",
   },
   {
     n: 8,
-    date: "Tue 8 Dec",
+    date: "Wed 9 Dec",
     slug: "control-it-yourself",
     format: "Reel",
     size: "tall",
@@ -404,14 +415,13 @@ const allPosts: Post[] = [
       {
         kind: "screen",
         title: "ماڵپەڕێک کە خۆت کۆنترۆڵی دەکەیت",
-        sub: "پانێڵی بەڕێوەبردن · لە $800ـەوە",
+        sub: "پانێڵی بەڕێوەبردن · پاکێجی پرۆ",
         shot: "admin-pricing",
       },
     ],
     caption:
       "چیتر پێویست ناکات بۆ هەر گۆڕانکارییەک چاوەڕێی کەس بکەیت. 🎛️\nلە پاکێجی پرۆدا پانێڵی بەڕێوەبردنت هەیە: نرخ، وێنە، دەق و داواکارییەکانی کڕیار، هەمووی خۆت.\n\nهەر بەم پانێڵەی ماڵپەڕی خۆمان بەڕێوە دەبەین.",
-    captionAr:
-      "موقع تتحكم فيه بنفسك: الأسعار والصور والنصوص وطلبات العملاء. باقة احترافي ابتداءً من 800$.",
+    captionAr: "موقع تتحكم فيه بنفسك: الأسعار والصور والنصوص وطلبات العملاء. ضمن باقة احترافي.",
     script: [
       {
         time: "0–3s",
@@ -440,8 +450,8 @@ const allPosts: Post[] = [
       {
         time: "15–17s",
         visual: "Beer logo + number.",
-        text: "پرۆ · لە $800ـەوە",
-        textEn: "Pro · from $800",
+        text: "پاکێجی پرۆ",
+        textEn: "The Pro package",
       },
     ],
     note: "Record the real beer.krd admin (hide lead names/phones before posting).",
@@ -450,7 +460,7 @@ const allPosts: Post[] = [
   // ── Week 3: bigger projects, trust and objections ───────────────
   {
     n: 10,
-    date: "Fri 11 Dec",
+    date: "Sat 12 Dec",
     slug: "your-own-domain",
     format: "Carousel",
     size: "feed",
@@ -493,7 +503,7 @@ const allPosts: Post[] = [
   },
   {
     n: 9,
-    date: "Thu 10 Dec",
+    date: "Fri 11 Dec",
     slug: "process",
     format: "Carousel",
     size: "feed",
@@ -531,7 +541,7 @@ const allPosts: Post[] = [
   },
   {
     n: 11,
-    date: "Sun 13 Dec",
+    date: "Mon 14 Dec",
     slug: "online-store",
     format: "Reel",
     size: "tall",
@@ -547,9 +557,9 @@ const allPosts: Post[] = [
       },
     ],
     caption:
-      "داواکاری لە دایرێکت ون دەبێت، نرخ دووبارە دەپرسرێت و هیچ ڕاپۆرتێکت نییە. 🛒\nفرۆشگای ئۆنلاینی خۆت: بەرهەم، سەبەتە، داواکاری، ناوچەکانی گەیاندن و داشبۆردێک بۆ هەمووی.\n\nلە $1,500ـەوە · ڕاوێژی یەکەم بەخۆڕایی",
+      "داواکاری لە دایرێکت ون دەبێت، نرخ دووبارە دەپرسرێت و هیچ ڕاپۆرتێکت نییە. 🛒\nفرۆشگای ئۆنلاینی خۆت: بەرهەم، سەبەتە، داواکاری، ناوچەکانی گەیاندن و داشبۆردێک بۆ هەمووی.\n\nڕاوێژی یەکەم بەخۆڕایی",
     captionAr:
-      "متجرك الإلكتروني الخاص بدون عمولة: منتجات، سلة، طلبات، مناطق توصيل ولوحة تحكم. ابتداءً من 1,500$.",
+      "متجرك الإلكتروني الخاص بدون عمولة: منتجات، سلة، طلبات، مناطق توصيل ولوحة تحكم. الاستشارة الأولى مجانية.",
     script: [
       {
         time: "0–3s",
@@ -578,49 +588,50 @@ const allPosts: Post[] = [
       {
         time: "14–16s",
         visual: "Beer logo + number.",
-        text: "لە $1,500ـەوە · بێ کۆمیشن",
-        textEn: "From $1,500 · no commission",
+        text: "فرۆشگای خۆت · بێ کۆمیشن",
+        textEn: "Your own store · no commission",
       },
     ],
     note: "Needs the online-store demo.",
   },
   {
     n: 12,
-    date: "Mon 14 Dec",
+    date: "Tue 15 Dec",
     slug: "is-it-expensive",
     format: "Reel",
     size: "tall",
     ad: "Auto-promoted (≈$5 while it's the newest post)",
-    about: "Objection: are websites expensive? $150 a year is about $0.40 a day.",
+    about: "Objection: is a website worth it? It works for you 24/7, even while you sleep.",
     slides: [
       {
         kind: "big",
-        value: "$0.40",
-        title: "ماڵپەڕ گرانە؟",
-        body: "ماڵپەڕێکی $150 بۆ ساڵێک، ڕۆژانە کەمتر لە چایەک تێدەچێت.",
+        value: "24/7",
+        title: "ماڵپەڕ خەرجییە یان وەبەرهێنان؟",
+        body: "ماڵپەڕەکەت شەو و ڕۆژ کار دەکات: وەڵامی پرسیار دەداتەوە و کڕیار دەهێنێت، تەنانەت کاتێک تۆ پشوو دەدەیت.",
       },
     ],
     caption:
-      "با بە ژمارە قسە بکەین. 🧮\n$150 بۆ ساڵێک = نزیکەی $0.40 بۆ ڕۆژێک.\nیەک کڕیاری نوێ لە مانگێکدا، تێچووی تەواوی ماڵپەڕەکە دەداتەوە.",
-    captionAr: "هل المواقع غالية؟ موقع بـ 150$ للسنة يكلّف حوالي 0.40$ يومياً، أقل من كوب شاي.",
+      "ماڵپەڕ خەرجی نییە، وەبەرهێنانە. 📈\nڕۆژانە ٢٤ کاتژمێر کار دەکات، بێ پشوو.\nزۆرجار تەنها یەک کڕیاری نوێ، تێچووی تەواوی ماڵپەڕەکە دەداتەوە.",
+    captionAr:
+      "الموقع ليس مصروفاً بل استثمار: يعمل لأجلك 24 ساعة يومياً، وعميل جديد واحد قد يغطي تكلفته بالكامل.",
     script: [
       {
         time: "0–2s",
         visual: "Presenter (or text on screen) asks the question.",
-        text: "ماڵپەڕ گرانە؟",
-        textEn: "Are websites expensive?",
+        text: "ماڵپەڕ خەرجییە یان وەبەرهێنان؟",
+        textEn: "A cost or an investment?",
       },
       {
         time: "2–6s",
-        visual: "Animated sum: $150 ÷ 365.",
-        text: "$150 ÷ ٣٦٥ ڕۆژ",
-        textEn: "$150 ÷ 365 days",
+        visual: "Time-lapse from day to night over a phone showing the website.",
+        text: "شەو و ڕۆژ کار دەکات",
+        textEn: "It works day and night",
       },
       {
         time: "6–9s",
-        visual: "Result appears next to a glass of tea.",
-        text: "= $0.40 ڕۆژانە",
-        textEn: "= $0.40 a day",
+        visual: "A notification at 2 am: a new message from the website.",
+        text: "تەنانەت کاتێک تۆ نووستوویت",
+        textEn: "Even while you sleep",
       },
       {
         time: "9–13s",
@@ -628,12 +639,12 @@ const allPosts: Post[] = [
         text: "یەک کڕیاری نوێ، تێچووەکەی دەداتەوە",
         textEn: "One new customer pays for it",
       },
-      { time: "13–15s", visual: "Beer logo + number.", text: "لە $100ـەوە", textEn: "From $100" },
+      { time: "13–15s", visual: "Beer logo + number.", text: "نامە بنێرە", textEn: "Message us" },
     ],
   },
   {
     n: 13,
-    date: "Wed 16 Dec",
+    date: "Thu 17 Dec",
     slug: "faq",
     format: "Carousel",
     size: "feed",
@@ -679,7 +690,7 @@ const allPosts: Post[] = [
   },
   {
     n: 14,
-    date: "Thu 17 Dec",
+    date: "Fri 18 Dec",
     slug: "we-built-our-own",
     format: "Reel",
     size: "tall",
@@ -728,7 +739,7 @@ const allPosts: Post[] = [
   // ── Week 4: systems, urgency, 2027 ──────────────────────────────
   {
     n: 15,
-    date: "Sat 19 Dec",
+    date: "Sun 20 Dec",
     slug: "custom-systems",
     format: "Carousel",
     size: "feed",
@@ -765,16 +776,20 @@ const allPosts: Post[] = [
         title: "ڕاپۆرت و ئامار",
         body: "فرۆشتن، کڕیار و گەشە، بە ژمارەی ڕوون و نەخشەی ئاسان.",
       },
-      { kind: "cta", title: "لە $3,000ـەوە", sub: "یەکەم ڕاوێژ بەخۆڕاییە · نامە بنێرە" },
+      {
+        kind: "cta",
+        title: "یەکەم ڕاوێژ بەخۆڕاییە",
+        sub: "باسی کارەکانی کۆمپانیاکەت بکە · نامە بنێرە",
+      },
     ],
     caption:
       "ئەگەر کۆمپانیاکەت هێشتا بە ئێکسڵ و گرووپی واتساپ بەڕێوە دەچێت، کاتی سیستەمە. ⚙️\nسیستەمێک کە بە تایبەتی بۆ شێوازی کارکردنی تۆ دروست دەکرێت.\n\nلە دیسەمبەردا ڕاوێژی یەکەم بەخۆڕاییە.",
     captionAr:
-      "نظام مخصّص لشركتك: حجوزات، لوحات توصيل، لوحات للموظفين وتقارير. ابتداءً من 3,000$، والاستشارة الأولى مجانية.",
+      "نظام مخصّص لشركتك: حجوزات، لوحات توصيل، لوحات للموظفين وتقارير. الاستشارة الأولى مجانية.",
   },
   {
     n: 16,
-    date: "Sun 20 Dec",
+    date: "Mon 21 Dec",
     slug: "10-places",
     format: "Single image",
     size: "feed",
@@ -785,7 +800,7 @@ const allPosts: Post[] = [
         kind: "big",
         value: "١٠",
         title: "تەنها ١٠ شوێن بۆ دیسەمبەر",
-        body: "نرخی ئێستا بۆ پاکێجەکانی دەستپێک، بزنس و مینیو. بۆ پڕۆژە گەورەکان: ڕاوێژی بەخۆڕایی، دەستپێک لە ٢٠٢٧.",
+        body: "بۆ ئەوەی هەر پڕۆژەیەک بە کوالیتی تەواو بێت. بۆ پڕۆژە گەورەکان: ڕاوێژی بەخۆڕایی، دەستپێک لە ٢٠٢٧.",
       },
     ],
     caption:
@@ -796,7 +811,7 @@ const allPosts: Post[] = [
   },
   {
     n: 17,
-    date: "Tue 22 Dec",
+    date: "Wed 23 Dec",
     slug: "case-study",
     format: "Carousel",
     size: "feed",
@@ -846,7 +861,7 @@ const allPosts: Post[] = [
   },
   {
     n: 18,
-    date: "Wed 23 Dec",
+    date: "Thu 24 Dec",
     slug: "start-2027",
     format: "Reel",
     size: "tall",
@@ -861,8 +876,8 @@ const allPosts: Post[] = [
       },
     ],
     caption:
-      "ساڵی نوێ، دەستپێکی نوێ. 🎆\nبا ٢٠٢٧ ئەو ساڵە بێت کە بزنسەکەت لەسەر ئینتەرنێت دەبینرێت.\n\nلە $100 تا $5,000 · نامە بنێرە",
-    captionAr: "ابدأ 2027 بموقع لعملك. من 100$ إلى 5,000$.",
+      "ساڵی نوێ، دەستپێکی نوێ. 🎆\nبا ٢٠٢٧ ئەو ساڵە بێت کە بزنسەکەت لەسەر ئینتەرنێت دەبینرێت.\n\nماڵپەڕ، فرۆشگا و سیستەم · نامە بنێرە",
+    captionAr: "ابدأ 2027 بموقع لعملك: مواقع ومتاجر وأنظمة.",
     script: [
       {
         time: "0–2s",
@@ -885,14 +900,14 @@ const allPosts: Post[] = [
       {
         time: "12–15s",
         visual: "Beer logo + number.",
-        text: "لە $100 تا $5,000",
-        textEn: "From $100 to $5,000",
+        text: "ماڵپەڕ · فرۆشگا · سیستەم",
+        textEn: "Websites · stores · systems",
       },
     ],
   },
   {
     n: 19,
-    date: "Fri 25 Dec",
+    date: "Sat 26 Dec",
     slug: "which-package",
     format: "Carousel",
     size: "feed",
@@ -918,7 +933,7 @@ const allPosts: Post[] = [
   },
   {
     n: 20,
-    date: "Sat 26 Dec",
+    date: "Sun 27 Dec",
     slug: "last-day",
     format: "Single image",
     size: "feed",
@@ -933,8 +948,8 @@ const allPosts: Post[] = [
       },
     ],
     caption:
-      "دوایین شوێنەکانی نرخی دیسەمبەر ماون. ⏰\nئەگەر دەتەوێت ماڵپەڕەکەت پێش ساڵی نوێ دەست پێبکات، ئێستا نامە بنێرە.",
-    captionAr: "آخر الأماكن المتبقية بأسعار ديسمبر. راسلنا الآن لتبدأ موقعك قبل العام الجديد.",
+      "دوایین شوێنەکانی دیسەمبەر ماون. ⏰\nئەگەر دەتەوێت ماڵپەڕەکەت پێش ساڵی نوێ دەست پێبکات، ئێستا نامە بنێرە.",
+    captionAr: "آخر الأماكن المتبقية في ديسمبر. راسلنا الآن لتبدأ موقعك قبل العام الجديد.",
     note: "Replace [X] with the real number before rendering or posting. When sharing to Stories, add a «Message» sticker.",
   },
 ];
@@ -946,9 +961,10 @@ export const posts: Post[] = [...allPosts].sort((a, b) => (a.n || 2.5) - (b.n ||
 
 export const CAMPAIGN = {
   id: "2026-12-websites",
-  title: "Websites and systems, from $100 to $5,000",
-  start: "2026-11-28",
-  end: "2026-12-26",
+  title: "Websites, stores and systems for every business",
+  start: "2026-11-29",
+  end: "2026-12-27",
+  dates: "29 Nov – 27 Dec",
   rhythm: "2 posts every 3 days (post, post, rest)",
   budget: "$100 for the month, automatically promoting the newest post",
   postTime: "8:30–9:30 pm",

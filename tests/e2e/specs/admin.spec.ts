@@ -94,8 +94,8 @@ test("campaign page lists the posts with images and tracks what's been posted", 
     .locator("..")
     .getByRole("listitem");
   await expect(items).toHaveCount(21);
-  await expect(items.first()).toContainText("Sat 28 Nov");
-  await expect(items.last()).toContainText("Sat 26 Dec");
+  await expect(items.first()).toContainText("Sun 29 Nov");
+  await expect(items.last()).toContainText("Sun 27 Dec");
 
   // Images are served by the admin and load.
   const thumb = items.first().locator("summary img");
