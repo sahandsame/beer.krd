@@ -49,6 +49,8 @@ export type Post = {
   captionAr: string;
   script?: Scene[];
   note?: string;
+  /** A finished video exists (rendered by `pnpm --filter @beer/posts video`), saved as reel.mp4. */
+  video?: boolean;
 };
 
 const CTA: Slide = {
@@ -66,6 +68,7 @@ const allPosts: Post[] = [
     n: 1,
     date: "Sun 29 Nov",
     slug: "instagram-is-not-a-website",
+    video: true,
     format: "Reel",
     size: "tall",
     ad: "Auto-promoted (≈$5 while it's the newest post)",

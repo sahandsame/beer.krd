@@ -466,9 +466,14 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 function gallery(files: Map<number, string[]>) {
   const cards = posts
     .map((p) => {
-      const imgs = (files.get(p.n) ?? [])
-        .map((f) => `<img src="${f}" loading="lazy" class="${p.size}">`)
-        .join("");
+      const video = p.video
+        ? `<video src="${folder(p)}/reel.mp4" controls preload="metadata" style="height:340px;border-radius:10px;flex:none"></video>`
+        : "";
+      const imgs =
+        video +
+        (files.get(p.n) ?? [])
+          .map((f) => `<img src="${f}" loading="lazy" class="${p.size}">`)
+          .join("");
       const script = p.script
         ? `<details><summary>Reel script</summary><ol>${p.script.map((s) => `<li><b>${s.time}</b> ${esc(s.visual)}<br><span dir="rtl">${esc(s.text)}</span> <i>(${esc(s.textEn)})</i></li>`).join("")}</ol></details>`
         : "";

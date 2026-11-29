@@ -5,7 +5,7 @@
  *   pnpm --filter @beer/posts render        # PNGs in marketing/posts/out
  *   pnpm --filter @beer/posts export-admin  # JPGs in apps/admin/public/campaign/<id>
  */
-import { existsSync, mkdirSync, rmSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, rmSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
@@ -29,6 +29,14 @@ for (const post of posts) {
       .jpeg({ quality: 90, mozjpeg: true, chromaSubsampling: "4:4:4" })
       .toFile(path.join(dir, `${name}.jpg`));
     bytes += info.size;
+    count++;
+  }
+  if (post.video) {
+    const src = path.join(OUT, folderOf(post), "reel.mp4");
+    if (!existsSync(src))
+      throw new Error(`Missing ${src}. Run pnpm --filter @beer/posts video first.`);
+    copyFileSync(src, path.join(dir, "reel.mp4"));
+    bytes += statSync(src).size;
     count++;
   }
 }

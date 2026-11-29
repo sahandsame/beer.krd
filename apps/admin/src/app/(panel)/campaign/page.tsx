@@ -79,6 +79,29 @@ function PostDetail({
   const caption = post.format === "Story" ? post.caption : fullCaption(post);
   return (
     <div className="flex flex-col gap-5">
+      {post.video && (
+        <div className="flex flex-wrap items-end gap-4">
+          {/* biome-ignore lint/a11y/useMediaCaption: silent promo video, all text is on screen */}
+          <video
+            src={`/campaign/${CAMPAIGN.id}/${folderOf(post)}/reel.mp4`}
+            controls
+            preload="metadata"
+            playsInline
+            className="h-96 w-auto rounded-xl border border-line bg-black"
+          />
+          <a
+            href={`/campaign/${CAMPAIGN.id}/${folderOf(post)}/reel.mp4`}
+            download={`${folderOf(post)}-reel.mp4`}
+            className="inline-flex items-center gap-2 rounded-full bg-lime px-4 py-2 text-sm font-semibold text-ink"
+          >
+            <Download className="size-4" /> Download video
+          </a>
+          <p className="basis-full text-xs text-mist">
+            The video is silent: add a trending sound in Instagram. Use the image below as the Reel
+            cover.
+          </p>
+        </div>
+      )}
       <PostImages post={post} height="h-72" />
       <p className="text-xs text-mist">
         Click an image to download it.{" "}
