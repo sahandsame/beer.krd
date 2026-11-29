@@ -216,13 +216,17 @@ export const SCENES = [
   { start: 13, end: 17 },
 ];
 
-/** Spoken Kurdish (Sorani) lines, one per scene. Numbers are written as words for the voice. */
+/**
+ * Spoken Kurdish (Sorani) lines, one per scene, with ElevenLabs v4 delivery tags.
+ * Voice: "Sara – Neutral Persian Female": warm, clear, measured (Persian is close to Sorani). Clips are
+ * committed in assets/voice/, so re-rendering never re-generates them.
+ */
 export const VOICE = [
-  "کڕیارێک لە گووگڵ بەدوای باشترین کافێدا دەگەڕێت…",
-  "ڕکابەرەکەت دەردەکەوێت… بەڵام تۆ نا.",
-  "مینیو، شوێن، داواکردن بە واتساپ… هەمووی لە یەک شوێندا.",
-  "تۆش هێشتا دەڵێیت: نرخ لە دایرێکت.",
-  "ماڵپەڕەکەت لە پێنج ڕۆژدا ئامادە دەکەین. ئێستا نامەمان بۆ بنێرە. ئاژانسی بیر.",
+  "[warmly] کڕیارێک لە گووگڵ بەدوای باشترین کافێدا دەگەڕێت…",
+  "[warmly] ڕکابەرەکەت دەردەکەوێت… بەڵام تۆ نا.",
+  "[warmly] مینیو، شوێن، داواکردن بە واتساپ… هەمووی لە یەک شوێندا.",
+  "[sarcastic] تۆش هێشتا دەڵێیت: نرخ لە دایرێکت.",
+  "[warmly] ماڵپەڕەکەت لە پێنج ڕۆژدا ئامادە دەکەین. ئێستا نامەمان بۆ بنێرە. ئاژانسی بیر.",
 ];
 
 /** When each line starts, on the animation clock (a beat after its scene begins). */

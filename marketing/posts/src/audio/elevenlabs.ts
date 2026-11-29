@@ -11,8 +11,8 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 export const VOICE_MODEL = process.env.ELEVENLABS_MODEL ?? "eleven_v4";
-/** ElevenLabs' premade "George" voice, used when ELEVENLABS_VOICE_ID isn't set. */
-export const DEFAULT_VOICE = "JBFqnCBsd6RMkjVDRZzb";
+/** "Sara – Neutral Persian Female", used for the Reels when ELEVENLABS_VOICE_ID isn't set. */
+export const DEFAULT_VOICE = "RBEKbcQ62sKk2tsmPsAU";
 
 export function voiceConfig() {
   return {
@@ -29,6 +29,8 @@ export async function speak(text: string, file: string): Promise<boolean> {
   const sigFile = `${file}.sig`;
   if (existsSync(file) && existsSync(sigFile) && readFileSync(sigFile, "utf8") === sig)
     return false;
+  // Clips made in the ElevenLabs app (or via its MCP connector) are reused as-is without a key.
+  if (!key && existsSync(file)) return false;
   if (!key) throw new Error("ELEVENLABS_API_KEY is not set. Add it to the repo's .env file.");
 
   const res = await fetch(

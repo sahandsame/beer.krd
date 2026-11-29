@@ -66,7 +66,7 @@ async function render(reel: (typeof reels)[number]) {
   const post = posts.find((p) => p.n === reel.n);
   if (!post) throw new Error(`No post ${reel.n}`);
   const dir = path.join(OUT, folderOf(post));
-  const voiceDir = path.join(dir, "voice");
+  const voiceDir = path.resolve(here, "../assets/voice", folderOf(post));
   mkdirSync(voiceDir, { recursive: true });
 
   // 1. Voiceover clips (cached).
