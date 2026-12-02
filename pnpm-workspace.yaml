@@ -13,6 +13,8 @@ allowBuilds:
   "@embedded-postgres/windows-x64": true
   "@embedded-postgres/linux-x64": true
   unrs-resolver: true
+  # Pulled in by marketing/posts (video rendering); its script just marks the bundled ffmpeg executable.
+  "@ffmpeg-installer/linux-x64": true
   # Linux-only optional deps that ship prebuilt binaries; their install scripts aren't needed.
   "@parcel/watcher": false
   "@swc/core": false
