@@ -2,6 +2,7 @@
 import { cn } from "@beer/ui/cn";
 import {
   Briefcase,
+  Contact,
   FileText,
   Image,
   Inbox,
@@ -20,6 +21,7 @@ import { usePathname } from "next/navigation";
 const icons: Record<string, LucideIcon> = {
   dashboard: LayoutDashboard,
   leads: Inbox,
+  contacted: Contact,
   campaign: Megaphone,
   services: Shapes,
   projects: Briefcase,

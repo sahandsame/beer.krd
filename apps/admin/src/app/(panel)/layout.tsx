@@ -1,7 +1,7 @@
 import { can } from "@beer/auth/roles";
-import { db, lead } from "@beer/db";
+import { contact, db, lead } from "@beer/db";
 import { Barcode, BMark } from "@beer/ui/brand";
-import { count, eq } from "drizzle-orm";
+import { and, count, eq, lte, notInArray } from "drizzle-orm";
 import { ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { type SidebarItem, SidebarNav } from "@/components/sidebar";
@@ -11,14 +11,21 @@ import { requireUser } from "@/lib/session";
 
 export default async function PanelLayout({ children }: { children: React.ReactNode }) {
   const user = await requireUser();
-  const [{ value: newLeads } = { value: 0 }] = await db
-    .select({ value: count() })
-    .from(lead)
-    .where(eq(lead.status, "new"));
+  const [[{ value: newLeads } = { value: 0 }], [{ value: dueFollowUps } = { value: 0 }]] =
+    await Promise.all([
+      db.select({ value: count() }).from(lead).where(eq(lead.status, "new")),
+      db
+        .select({ value: count() })
+        .from(contact)
+        .where(
+          and(lte(contact.followUpAt, new Date()), notInArray(contact.status, ["won", "lost"])),
+        ),
+    ]);
 
   const items: SidebarItem[] = [
     { href: "/", label: "Dashboard", icon: "dashboard" },
     { href: "/leads", label: "Leads", icon: "leads", badge: newLeads },
+    { href: "/contacted", label: "Contacted", icon: "contacted", badge: dueFollowUps },
     { href: "/campaign", label: "Campaign", icon: "campaign" },
     { href: "/services", label: "Services", icon: "services" },
     { href: "/projects", label: "Portfolio", icon: "projects" },

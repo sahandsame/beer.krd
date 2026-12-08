@@ -240,6 +240,51 @@ export const leadNote = pgTable(
   (t) => [index().on(t.leadId)],
 );
 
+// ── Contacted (people who reached out outside the website form) ──
+export const contact = pgTable(
+  "contact",
+  {
+    id: id(),
+    name: text().notNull(),
+    phone: text(),
+    email: text(),
+    /** instagram | whatsapp | facebook | tiktok | phone | walk_in | referral | other */
+    channel: text().notNull().default("instagram"),
+    /** Username / profile link on that channel. */
+    handle: text(),
+    business: text(),
+    city: text(),
+    serviceId: text().references(() => service.id, { onDelete: "set null" }),
+    budget: text(),
+    /** Free-form details: what they want, background, anything useful. */
+    details: text().notNull().default(""),
+    /** Same pipeline as leads: new | contacted | proposal | won | lost */
+    status: text().notNull().default("new"),
+    assigneeId: text().references(() => user.id, { onDelete: "set null" }),
+    /** When they reached out. */
+    contactedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    followUpAt: timestamp({ withTimezone: true }),
+    createdById: text().references(() => user.id, { onDelete: "set null" }),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [index().on(t.status), index().on(t.contactedAt)],
+);
+
+export const contactNote = pgTable(
+  "contact_note",
+  {
+    id: id(),
+    contactId: text()
+      .notNull()
+      .references(() => contact.id, { onDelete: "cascade" }),
+    authorId: text().references(() => user.id, { onDelete: "set null" }),
+    body: text().notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [index().on(t.contactId)],
+);
+
 // ── Marketing campaigns ──────────────────────────────────
 /** Which planned social posts have been published (posts themselves live in @beer/posts). */
 export const campaignPost = pgTable(
@@ -277,6 +322,8 @@ export type Media = typeof media.$inferSelect;
 export type TeamMember = typeof teamMember.$inferSelect;
 export type Lead = typeof lead.$inferSelect;
 export type LeadNote = typeof leadNote.$inferSelect;
+export type Contact = typeof contact.$inferSelect;
+export type ContactNote = typeof contactNote.$inferSelect;
 export type AuditLog = typeof auditLog.$inferSelect;
 export type CampaignPost = typeof campaignPost.$inferSelect;
 export type Invitation = typeof invitation.$inferSelect;

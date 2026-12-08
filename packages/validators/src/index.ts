@@ -31,6 +31,29 @@ export function slugify(input: string): string {
 export const leadStatuses = ["new", "contacted", "proposal", "won", "lost"] as const;
 export type LeadStatus = (typeof leadStatuses)[number];
 
+// ── Contacted (outside the website form) ─────────────────
+export const contactChannels = [
+  "instagram",
+  "whatsapp",
+  "facebook",
+  "tiktok",
+  "phone",
+  "walk_in",
+  "referral",
+  "other",
+] as const;
+export type ContactChannel = (typeof contactChannels)[number];
+export const contactChannelLabels: Record<ContactChannel, string> = {
+  instagram: "Instagram",
+  whatsapp: "WhatsApp",
+  facebook: "Facebook",
+  tiktok: "TikTok",
+  phone: "Phone call",
+  walk_in: "In person",
+  referral: "Referral",
+  other: "Other",
+};
+
 export const budgetRanges = ["lt500", "500-2000", "2000-5000", "gt5000", "unsure"] as const;
 export type BudgetRange = (typeof budgetRanges)[number];
 
